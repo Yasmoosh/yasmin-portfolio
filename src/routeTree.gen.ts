@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as BeesRouteImport } from './routes/bees'
 import { Route as BooksRouteImport } from './routes/books'
+import { Route as ProjectsPacketBistroRouteImport } from './routes/projects.packet-bistro'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -34,18 +35,25 @@ const BooksRoute = BooksRouteImport.update({
   path: '/books',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProjectsPacketBistroRoute = ProjectsPacketBistroRouteImport.update({
+  id: '/projects/packet-bistro',
+  path: '/projects/packet-bistro',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/bees': typeof BeesRoute
   '/books': typeof BooksRoute
+  '/projects/packet-bistro': typeof ProjectsPacketBistroRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/bees': typeof BeesRoute
   '/books': typeof BooksRoute
+  '/projects/packet-bistro': typeof ProjectsPacketBistroRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -53,13 +61,15 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/bees': typeof BeesRoute
   '/books': typeof BooksRoute
+  '/projects/packet-bistro': typeof ProjectsPacketBistroRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/bees' | '/books'
+  fullPaths: '/' | '/about' | '/bees' | '/books' | '/projects/packet-bistro'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/bees' | '/books'
-  id: '__root__' | '/' | '/about' | '/bees' | '/books'
+  to: '/' | '/about' | '/bees' | '/books' | '/projects/packet-bistro'
+  id:
+    '__root__' | '/' | '/about' | '/bees' | '/books' | '/projects/packet-bistro'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -67,6 +77,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   BeesRoute: typeof BeesRoute
   BooksRoute: typeof BooksRoute
+  ProjectsPacketBistroRoute: typeof ProjectsPacketBistroRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -99,6 +110,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BooksRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/projects/packet-bistro': {
+      id: '/projects/packet-bistro'
+      path: '/projects/packet-bistro'
+      fullPath: '/projects/packet-bistro'
+      preLoaderRoute: typeof ProjectsPacketBistroRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -107,6 +125,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   BeesRoute: BeesRoute,
   BooksRoute: BooksRoute,
+  ProjectsPacketBistroRoute: ProjectsPacketBistroRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

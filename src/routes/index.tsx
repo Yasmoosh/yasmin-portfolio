@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { Connect } from "../components/Connect";
 
 import img1 from "../assets/project-1.png.asset.json";
@@ -35,6 +35,7 @@ type Project = {
   title: string;
   subtitle: string;
   href?: string;
+  page?: "/projects/packet-bistro"; // in-site case study, used instead of href
   image?: string;
   tile: string; // tailwind bg class
 };
@@ -43,7 +44,7 @@ const projects: Project[] = [
   {
     title: "Packet Bistro",
     subtitle: "A pixel-art game that teaches the TCP/IP model through a busy restaurant (Canvas & JS).",
-    href: "https://yasmoosh.github.io/TCP-IP-model-game-/",
+    page: "/projects/packet-bistro",
     image: "/packet-bistro.png",
     tile: "bg-tile-7",
   },
@@ -228,7 +229,7 @@ function ProjectCard({ project }: { project: Project }) {
             {project.title}
           </div>
         )}
-        {!project.href && (
+        {!project.href && !project.page && (
           <span className="absolute right-3 top-3 rounded-full bg-background/90 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-foreground">
             Coming soon
           </span>
@@ -240,6 +241,17 @@ function ProjectCard({ project }: { project: Project }) {
       </p>
     </div>
   );
+
+  if (project.page) {
+    return (
+      <Link
+        to={project.page}
+        className="block h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-2xl"
+      >
+        {inner}
+      </Link>
+    );
+  }
 
   if (!project.href) {
     return <div>{inner}</div>;
