@@ -35,7 +35,7 @@ type Project = {
   title: string;
   subtitle: string;
   href?: string;
-  page?: "/projects/packet-bistro" | "/projects/blip"; // in-site case study, used instead of href
+  page?: "/projects/packet-bistro" | "/projects/blip" | "/projects/attack-on-kraken"; // in-site case study, used instead of href
   image?: string;
   tile: string; // tailwind bg class
 };
@@ -51,7 +51,7 @@ const projects: Project[] = [
   {
     title: "Attack on Kraken",
     subtitle: "A 2D interactive sorting-game generator built on a custom CMS (Unity & C#).",
-    href: "https://triangle.telem-hit.net/2026/AttackOnKraken_YasminOriOmer/",
+    page: "/projects/attack-on-kraken",
     image: img7.url,
     tile: "bg-tile-1",
   },

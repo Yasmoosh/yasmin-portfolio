@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as BeesRouteImport } from './routes/bees'
 import { Route as BooksRouteImport } from './routes/books'
+import { Route as ProjectsAttackOnKrakenRouteImport } from './routes/projects.attack-on-kraken'
 import { Route as ProjectsBlipRouteImport } from './routes/projects.blip'
 import { Route as ProjectsPacketBistroRouteImport } from './routes/projects.packet-bistro'
 
@@ -36,6 +37,11 @@ const BooksRoute = BooksRouteImport.update({
   path: '/books',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProjectsAttackOnKrakenRoute = ProjectsAttackOnKrakenRouteImport.update({
+  id: '/projects/attack-on-kraken',
+  path: '/projects/attack-on-kraken',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProjectsBlipRoute = ProjectsBlipRouteImport.update({
   id: '/projects/blip',
   path: '/projects/blip',
@@ -52,6 +58,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/bees': typeof BeesRoute
   '/books': typeof BooksRoute
+  '/projects/attack-on-kraken': typeof ProjectsAttackOnKrakenRoute
   '/projects/blip': typeof ProjectsBlipRoute
   '/projects/packet-bistro': typeof ProjectsPacketBistroRoute
 }
@@ -60,6 +67,7 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/bees': typeof BeesRoute
   '/books': typeof BooksRoute
+  '/projects/attack-on-kraken': typeof ProjectsAttackOnKrakenRoute
   '/projects/blip': typeof ProjectsBlipRoute
   '/projects/packet-bistro': typeof ProjectsPacketBistroRoute
 }
@@ -69,6 +77,7 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/bees': typeof BeesRoute
   '/books': typeof BooksRoute
+  '/projects/attack-on-kraken': typeof ProjectsAttackOnKrakenRoute
   '/projects/blip': typeof ProjectsBlipRoute
   '/projects/packet-bistro': typeof ProjectsPacketBistroRoute
 }
@@ -79,6 +88,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/bees'
     | '/books'
+    | '/projects/attack-on-kraken'
     | '/projects/blip'
     | '/projects/packet-bistro'
   fileRoutesByTo: FileRoutesByTo
@@ -87,6 +97,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/bees'
     | '/books'
+    | '/projects/attack-on-kraken'
     | '/projects/blip'
     | '/projects/packet-bistro'
   id:
@@ -95,6 +106,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/bees'
     | '/books'
+    | '/projects/attack-on-kraken'
     | '/projects/blip'
     | '/projects/packet-bistro'
   fileRoutesById: FileRoutesById
@@ -104,6 +116,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   BeesRoute: typeof BeesRoute
   BooksRoute: typeof BooksRoute
+  ProjectsAttackOnKrakenRoute: typeof ProjectsAttackOnKrakenRoute
   ProjectsBlipRoute: typeof ProjectsBlipRoute
   ProjectsPacketBistroRoute: typeof ProjectsPacketBistroRoute
 }
@@ -138,6 +151,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BooksRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/projects/attack-on-kraken': {
+      id: '/projects/attack-on-kraken'
+      path: '/projects/attack-on-kraken'
+      fullPath: '/projects/attack-on-kraken'
+      preLoaderRoute: typeof ProjectsAttackOnKrakenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/projects/blip': {
       id: '/projects/blip'
       path: '/projects/blip'
@@ -160,6 +180,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   BeesRoute: BeesRoute,
   BooksRoute: BooksRoute,
+  ProjectsAttackOnKrakenRoute: ProjectsAttackOnKrakenRoute,
   ProjectsBlipRoute: ProjectsBlipRoute,
   ProjectsPacketBistroRoute: ProjectsPacketBistroRoute,
 }

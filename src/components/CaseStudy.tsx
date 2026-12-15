@@ -19,3 +19,29 @@ export function Figure({ src, alt, caption }: { src: string; alt: string; captio
     </figure>
   );
 }
+
+type Person = { name: string; email: string };
+
+const yasmin: Person = { name: "Yasmin Greenholts", email: "yasmin295g@gmail.com" };
+export const ori: Person = { name: "Ori Aharoni", email: "oriaharoni585@gmail.com" };
+export const omer: Person = { name: "Omer Barzilay", email: "omerbarzilay1@gmail.com" };
+
+export function Creators({ partners }: { partners: Person[] }) {
+  return (
+    <Section title="Project creators">
+      <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {[yasmin, ...partners].map((p) => (
+          <li key={p.email} className="min-w-0">
+            <span className="block font-semibold text-foreground">{p.name}</span>
+            <a
+              href={`mailto:${p.email}`}
+              className="mt-1 block break-words text-sm underline underline-offset-4 hover:text-foreground"
+            >
+              {p.email}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </Section>
+  );
+}

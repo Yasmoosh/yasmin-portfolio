@@ -104,6 +104,13 @@ const pages = [
       "A site that teaches students body language for presentations. See how the design changed through feedback, from first version to final prototype.",
     image: "/blip/preview.png",
   },
+  {
+    path: "projects/attack-on-kraken",
+    title: "Attack on Kraken - Yasmin Greenholts",
+    description:
+      "A pirate sorting game and the authoring tool that lets teachers fill it with their own content. See how we designed and built both.",
+    image: "/attack-on-kraken/preview.jpg",
+  },
 ];
 
 const escapeHtml = (text) =>

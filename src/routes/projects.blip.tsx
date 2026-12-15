@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import homeImage from "../assets/project-5.png.asset.json";
-import { Figure, Section } from "../components/CaseStudy";
+import { Creators, Figure, Section, ori, omer } from "../components/CaseStudy";
 import { Connect } from "../components/Connect";
 
 const PROTOTYPE_URL =
@@ -244,6 +244,8 @@ function BlipPage() {
             </a>
           </p>
         </Section>
+
+        <Creators partners={[ori, omer]} />
       </main>
       <Connect />
     </>
