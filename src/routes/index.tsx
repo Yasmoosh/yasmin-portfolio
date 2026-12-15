@@ -41,6 +41,13 @@ type Project = {
 
 const projects: Project[] = [
   {
+    title: "Packet Bistro",
+    subtitle: "A pixel-art game that teaches the TCP/IP model through a busy restaurant (Canvas & JS).",
+    href: "https://yasmoosh.github.io/TCP-IP-model-game-/",
+    image: "/packet-bistro.png",
+    tile: "bg-tile-7",
+  },
+  {
     title: "Attack on Kraken",
     subtitle: "A 2D interactive sorting-game generator built on a custom CMS (Unity & C#).",
     href: "https://triangle.telem-hit.net/2026/AttackOnKraken_YasminOriOmer/",
@@ -62,18 +69,18 @@ const projects: Project[] = [
     tile: "bg-tile-10",
   },
   {
+    title: "ShipEat",
+    subtitle: "Arcade game built during a Game Jam (Web & JS).",
+    href: "https://yasmoosh.github.io/ShipEat/",
+    image: img6.url,
+    tile: "bg-tile-4",
+  },
+  {
     title: "Flipped Classroom Lab",
     subtitle: "An interactive digital environment for teacher training (Lovable & HTML/CSS).",
     href: "https://classroom-flip-lab.lovable.app/",
     image: img2.url,
     tile: "bg-tile-3",
-  },
-  {
-    title: "ShipEat",
-    subtitle: "Arcade learning game built during a Game Jam (Web & JS).",
-    href: "https://yasmoosh.github.io/ShipEat/",
-    image: img6.url,
-    tile: "bg-tile-4",
   },
   {
     title: "Community Garden Safety",
@@ -95,11 +102,6 @@ const projects: Project[] = [
     href: "https://drive.google.com/file/d/1x5ubdMJARr1YeZygw4oZOpMf6lYUS7c_/view",
     image: img8.url,
     tile: "bg-tile-7",
-  },
-  {
-    title: "Needs Analysis & Design Document",
-    subtitle: "Comprehensive organizational analysis and spec, from discovery to implementation (with ADDIE method).",
-    tile: "bg-tile-8",
   },
   {
     title: "Cats & Dogs Adoption Site",
