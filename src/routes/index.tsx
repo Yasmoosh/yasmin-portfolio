@@ -234,6 +234,11 @@ function ProjectCard({ project }: { project: Project }) {
             Coming soon
           </span>
         )}
+        {project.page && (
+          <span className="absolute right-3 top-3 rounded-full bg-background px-3 py-1 text-xs font-semibold text-foreground shadow-sm">
+            Case study
+          </span>
+        )}
       </div>
       <h3 className="text-lg font-semibold text-foreground">{project.title}</h3>
       <p className="mt-2 text-sm leading-relaxed text-foreground/75">

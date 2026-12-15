@@ -13,8 +13,17 @@
 // It deliberately never deletes the ./dist directory itself (only its contents),
 // because on Windows an editor/file-watcher can hold a handle on the folder and
 // make removing the root fail with EPERM.
-import { existsSync, copyFileSync, writeFileSync, renameSync, rmSync, readdirSync } from "node:fs";
-import { join } from "node:path";
+import {
+  existsSync,
+  copyFileSync,
+  mkdirSync,
+  readFileSync,
+  writeFileSync,
+  renameSync,
+  rmSync,
+  readdirSync,
+} from "node:fs";
+import { dirname, join } from "node:path";
 
 const root = process.cwd();
 const dist = join(root, "dist");
@@ -58,6 +67,62 @@ if (!existsSync(indexHtml)) {
 // SPA fallback: unknown paths (e.g. /about on refresh) get index.html and let
 // the client router take over.
 copyFileSync(indexHtml, join(dist, "404.html"));
+
+// Give every in-site page its own HTML file, so GitHub Pages serves it with a
+// 200 status (not the 404 fallback) and link previews show the right title.
+// When you add a route, add it here too.
+const SITE = "https://yasmin.greenholts.com";
+const pages = [
+  {
+    path: "about",
+    title: "About - Yasmin Greenholts",
+    description:
+      "Learning Technologies student at HIT with a background in instructional design, training leadership, and development.",
+  },
+  {
+    path: "books",
+    title: "Books - Yasmin's Recommendations",
+    description: "A curated gallery of books I've read and loved, with personal star ratings.",
+  },
+  {
+    path: "bees",
+    title: "Bees - Yasmin Greenholts",
+    description:
+      "A scrapbook from the hive: photos, clips, and notes on beekeeping and wild pollinators.",
+  },
+  {
+    path: "projects/packet-bistro",
+    title: "Packet Bistro - Yasmin Greenholts",
+    description:
+      "A pixel-art game that teaches the TCP/IP model through a busy restaurant. See how it was designed, from idea to final game.",
+    image: "/packet-bistro/preview.png",
+  },
+];
+
+const escapeHtml = (text) =>
+  text.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+
+function replaceTag(html, pattern, tag) {
+  if (!pattern.test(html)) throw new Error(`postbuild: ${pattern} not found in index.html`);
+  return html.replace(pattern, () => tag);
+}
+
+const shell = readFileSync(indexHtml, "utf8");
+for (const page of pages) {
+  const title = escapeHtml(page.title);
+  const description = escapeHtml(page.description);
+  let html = shell;
+  html = replaceTag(html, /<title>[^<]*<\/title>/, `<title>${title}</title>`);
+  html = replaceTag(html, /<meta name="description"[^>]*>/, `<meta name="description" content="${description}"/>`);
+  html = replaceTag(html, /<meta property="og:title"[^>]*>/, `<meta property="og:title" content="${title}"/>`);
+  html = replaceTag(html, /<meta property="og:description"[^>]*>/, `<meta property="og:description" content="${description}"/>`);
+  let extra = `<meta property="og:url" content="${SITE}/${page.path}"/>`;
+  if (page.image) extra += `<meta property="og:image" content="${SITE}${page.image}"/>`;
+  html = replaceTag(html, /<\/head>/, `${extra}</head>`);
+  const file = join(dist, `${page.path}.html`);
+  mkdirSync(dirname(file), { recursive: true });
+  writeFileSync(file, html);
+}
 
 writeFileSync(join(dist, ".nojekyll"), "");
 
