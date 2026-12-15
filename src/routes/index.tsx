@@ -35,7 +35,7 @@ type Project = {
   title: string;
   subtitle: string;
   href?: string;
-  page?: "/projects/packet-bistro"; // in-site case study, used instead of href
+  page?: "/projects/packet-bistro" | "/projects/blip"; // in-site case study, used instead of href
   image?: string;
   tile: string; // tailwind bg class
 };
@@ -92,8 +92,8 @@ const projects: Project[] = [
   },
   {
     title: "Blip",
-    subtitle: "User research, UI/UX spec and prototype for a body-language training site (Figma).",
-    href: "https://www.figma.com/proto/GrDRhGlJ96MXBc2eOAj53v/Blip?page-id=1915%3A15269&node-id=1915-19663&viewport=1595%2C-634%2C0.03&t=b6oryNdMyQIYYKzW-1&scaling=scale-down&content-scaling=fixed",
+    subtitle: "UI/UX spec and prototype for a body-language training site (Figma).",
+    page: "/projects/blip",
     image: img5.url,
     tile: "bg-tile-6",
   },

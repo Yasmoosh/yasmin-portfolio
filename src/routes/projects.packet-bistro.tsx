@@ -1,5 +1,5 @@
-import type { ReactNode } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { Figure, Section } from "../components/CaseStudy";
 import { Connect } from "../components/Connect";
 
 const GAME_URL = "https://yasmoosh.github.io/TCP-IP-model-game-/";
@@ -56,24 +56,6 @@ const steps = [
   { title: "Build and refine", text: "Antigravity built the first prototype from both documents. From there I fixed one specific problem at a time, stating what to change and what had to stay." },
   { title: "Add a guide", text: "I wrote a guided tour led by Felix and used Cartesia to create its narration, synced to the text with timestamps." },
 ];
-
-function Section({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <section className="grid grid-cols-1 gap-5 border-t border-border py-12 sm:py-16 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-12">
-      <h2 className="text-2xl font-semibold tracking-tight text-foreground">{title}</h2>
-      <div className="min-w-0 space-y-5 text-base leading-relaxed text-foreground/80">{children}</div>
-    </section>
-  );
-}
-
-function Figure({ src, alt, caption }: { src: string; alt: string; caption: string }) {
-  return (
-    <figure>
-      <img src={src} alt={alt} loading="lazy" className="block h-auto w-full rounded-xl" />
-      <figcaption className="mt-3 text-sm text-muted-foreground">{caption}</figcaption>
-    </figure>
-  );
-}
 
 function PacketBistroPage() {
   return (

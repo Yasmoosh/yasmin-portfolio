@@ -97,6 +97,13 @@ const pages = [
       "A pixel-art game that teaches the TCP/IP model through a busy restaurant. See how it was designed, from idea to final game.",
     image: "/packet-bistro/preview.png",
   },
+  {
+    path: "projects/blip",
+    title: "Blip - Yasmin Greenholts",
+    description:
+      "A site that teaches students body language for presentations. See how the design changed through feedback, from first version to final prototype.",
+    image: "/blip/preview.png",
+  },
 ];
 
 const escapeHtml = (text) =>
