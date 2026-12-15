@@ -12,7 +12,7 @@ export const Route = createFileRoute("/projects/packet-bistro")({
       {
         name: "description",
         content:
-          "How I designed Packet Bistro, a pixel-art game that teaches the TCP/IP model to high-school students through a busy restaurant.",
+          "How we designed Packet Bistro, a pixel-art game that teaches the TCP/IP model to high-school students through a busy restaurant.",
       },
       { property: "og:title", content: "Packet Bistro - design case study" },
       {
@@ -50,11 +50,11 @@ const stages = [
 ];
 
 const steps = [
-  { title: "Find the idea", text: "I compared directions and tested analogies in open conversations with ChatGPT before writing any code." },
-  { title: "Write the spec", text: "With Gemini, I turned the idea into a content spec: learning goals, layer mapping, game flow and feedback." },
-  { title: "Define the look", text: "I collected four reference images from games I liked, extracted their shared visual language and wrote a separate design document." },
-  { title: "Build and refine", text: "Antigravity built the first prototype from both documents. From there I fixed one specific problem at a time, stating what to change and what had to stay." },
-  { title: "Add a guide", text: "I wrote a guided tour led by Felix and used Cartesia to create its narration, synced to the text with timestamps." },
+  { title: "Find the idea", text: "We compared directions and tested analogies in open conversations with ChatGPT before writing any code." },
+  { title: "Write the spec", text: "With Gemini, we turned the idea into a content spec: learning goals, layer mapping, game flow and feedback." },
+  { title: "Define the look", text: "We collected four reference images from games we liked, extracted their shared visual language and wrote a separate design document." },
+  { title: "Build and refine", text: "Antigravity built the first prototype from both documents. From there we fixed one specific problem at a time, stating what to change and what had to stay." },
+  { title: "Add a guide", text: "We wrote a guided tour led by Felix and used Cartesia to create its narration, synced to the text with timestamps." },
 ];
 
 function PacketBistroPage() {
@@ -123,7 +123,7 @@ function PacketBistroPage() {
             without seeing why each one exists or what happens when something goes wrong.
           </p>
           <p>
-            I wanted them to understand it by playing. One rule guided me from the first brief:
+            We wanted them to understand it by playing. One rule guided us from the first brief:
             this could not be a multiple-choice quiz with nice graphics. Every interaction had to
             teach something.
           </p>
@@ -131,8 +131,8 @@ function PacketBistroPage() {
 
         <Section title="Choosing the idea">
           <p>
-            I considered a network control center, the journey of a single data packet, a network
-            detective game and a build-your-own-network game. I chose a restaurant because
+            We considered a network control center, the journey of a single data packet, a network
+            detective game and a build-your-own-network game. We chose a restaurant because
             teenagers already know how one works: an order passes through several people, each
             with a clear job, and everyone notices when it gets lost.
           </p>
@@ -179,7 +179,7 @@ function PacketBistroPage() {
         <Section title="One world at a time">
           <p>
             Early versions showed restaurant names and network terms together, and the screen
-            became cluttered. I separated them. The game starts in the restaurant world, and
+            became cluttered. We separated them. The game starts in the restaurant world, and
             pressing Ctrl switches the names of rooms and characters to their network equivalents.
             Students can follow the story first and check the technical term when they need it.
           </p>
@@ -199,7 +199,7 @@ function PacketBistroPage() {
 
         <Section title="Visual design">
           <p>
-            The first results looked like a generic website. To get a real game, I defined a
+            The first results looked like a generic website. To get a real game, we defined a
             visual language before building again: cozy pixel art, a restaurant seen as an open
             dollhouse on a black background, and dark teal panels with gold borders.
           </p>
@@ -217,7 +217,7 @@ function PacketBistroPage() {
         <Section title="Less text, faster start">
           <p>
             The first opening screen had five tabs and a lot of explanation before the game even
-            began. I cut it to three, removed what players didn't need yet, and moved the
+            began. We cut it to three, removed what players didn't need yet, and moved the
             introduction to the rooms and characters into a guided tour with Felix.
           </p>
           <div className="!mt-8 grid grid-cols-1 items-start gap-6 sm:grid-cols-2">
@@ -244,15 +244,15 @@ function PacketBistroPage() {
           </ol>
         </Section>
 
-        <Section title="What I learned">
+        <Section title="What we learned">
           <p>
             The hardest part was the content. To connect every restaurant event to the right
-            network concept, I first had to understand the model myself, so I read about it and
+            network concept, we first had to understand the model ourselves, so we read about it and
             kept questioning the analogy until it held.
           </p>
           <p>
-            I also learned how to stay in control of a large project with AI. Keeping the spec and
-            the design in separate files, and asking for small, precise changes, gave me far
+            We also learned how to stay in control of a large project with AI. Keeping the spec and
+            the design in separate files, and asking for small, precise changes, gave us far
             better results than broad requests.
           </p>
           <p>

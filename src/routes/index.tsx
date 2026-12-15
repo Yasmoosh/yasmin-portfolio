@@ -49,13 +49,6 @@ const projects: Project[] = [
     tile: "bg-tile-7",
   },
   {
-    title: "Attack on Kraken",
-    subtitle: "A 2D interactive sorting-game generator built on a custom CMS (Unity & C#).",
-    page: "/projects/attack-on-kraken",
-    image: img7.url,
-    tile: "bg-tile-1",
-  },
-  {
     title: "Flipped Classroom - Digital Course",
     subtitle: "Landing page and asynchronous Moodle course for high-school humanities teachers.",
     href: "https://telemview.telem-hit.net/product/4458",
@@ -63,11 +56,25 @@ const projects: Project[] = [
     tile: "bg-tile-2",
   },
   {
+    title: "Attack on Kraken",
+    subtitle: "A 2D interactive sorting-game generator built on a custom CMS (Unity & C#).",
+    page: "/projects/attack-on-kraken",
+    image: img7.url,
+    tile: "bg-tile-1",
+  },
+  {
     title: "Microlearning: Two-Way Data Binding in Blazor",
     subtitle: "An animated microlearning explainer decoding the @bind attribute.",
     href: "https://lnkd.in/p/dyFkqEBj",
     image: "/blazor-microlearning.svg",
     tile: "bg-tile-10",
+  },
+  {
+    title: "Blip",
+    subtitle: "UI/UX spec and prototype for a body-language training site (Figma).",
+    page: "/projects/blip",
+    image: img5.url,
+    tile: "bg-tile-6",
   },
   {
     title: "ShipEat",
@@ -89,13 +96,6 @@ const projects: Project[] = [
     href: "https://360.articulate.com/review/content/f778666f-56da-4532-a303-65097b2a4dd0/review",
     image: imgGarden.url,
     tile: "bg-tile-5",
-  },
-  {
-    title: "Blip",
-    subtitle: "UI/UX spec and prototype for a body-language training site (Figma).",
-    page: "/projects/blip",
-    image: img5.url,
-    tile: "bg-tile-6",
   },
   {
     title: "Short Film: Following Wild Bees",
