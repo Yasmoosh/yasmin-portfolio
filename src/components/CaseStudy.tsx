@@ -1,6 +1,115 @@
 import type { ReactNode } from "react";
+import { ui } from "../content/ui";
+import type { Lang } from "../lib/i18n";
+import { Connect } from "./Connect";
+import { LocalLink } from "./LocalLink";
 
 // Shared building blocks for the in-site project pages.
+
+type Action = { label: string; href: string };
+type Person = { name: string; email: string };
+
+const yasmin: Person = { name: "Yasmin Greenholts", email: "yasmin295g@gmail.com" };
+export const ori: Person = { name: "Ori Aharoni", email: "oriaharoni585@gmail.com" };
+export const omer: Person = { name: "Omer Barzilay", email: "omerbarzilay1@gmail.com" };
+
+export function CaseStudyPage({
+  lang,
+  title,
+  tile,
+  lead,
+  actions,
+  hero,
+  facts,
+  partners,
+  children,
+}: {
+  lang: Lang;
+  title: { before?: string; highlight: string };
+  tile: string; // color variable name in styles.css
+  lead: string;
+  actions: Action[];
+  hero: { src: string; alt: string };
+  facts: { label: string; value: string }[];
+  partners: Person[];
+  children: ReactNode;
+}) {
+  return (
+    <>
+      <main className="mx-auto max-w-6xl px-4 pb-12 pt-6 sm:px-6 sm:pt-8">
+        <LocalLink
+          to="/"
+          lang={lang}
+          hash="work"
+          className="text-sm font-medium text-foreground/70 transition-colors hover:text-foreground"
+        >
+          {ui[lang].caseStudy.back}
+        </LocalLink>
+
+        <header className="mt-8 max-w-3xl">
+          <h1 className="text-4xl font-semibold tracking-tight text-foreground sm:text-6xl">
+            <bdi dir="ltr">
+              {title.before}
+              <span className="inline-block px-2" style={{ background: `var(--${tile})` }}>
+                {title.highlight}
+              </span>
+            </bdi>
+          </h1>
+          <p className="mt-6 text-lg leading-relaxed text-foreground/80 sm:text-xl">{lead}</p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            {actions.map((action, i) => (
+              <a
+                key={action.href}
+                href={action.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={
+                  i === 0
+                    ? "rounded-full bg-foreground px-6 py-3 text-sm font-semibold text-background transition-opacity hover:opacity-85"
+                    : "rounded-full border border-border px-6 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-accent"
+                }
+              >
+                {action.label}
+              </a>
+            ))}
+          </div>
+        </header>
+
+        <div className="mt-12 rounded-2xl p-3 sm:p-6" style={{ background: `var(--${tile})` }}>
+          <img src={hero.src} alt={hero.alt} className="block h-auto w-full rounded-xl" />
+        </div>
+
+        <dl className="grid grid-cols-1 gap-6 py-10 sm:grid-cols-2 lg:grid-cols-4">
+          {facts.map((f) => (
+            <div key={f.label}>
+              <dt className="text-sm text-muted-foreground">{f.label}</dt>
+              <dd className="mt-1 text-base font-medium text-foreground">{f.value}</dd>
+            </div>
+          ))}
+        </dl>
+
+        {children}
+
+        <Section title={ui[lang].caseStudy.creators}>
+          <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {[yasmin, ...partners].map((p) => (
+              <li key={p.email} className="min-w-0">
+                <span className="block font-semibold text-foreground">{p.name}</span>
+                <a
+                  href={`mailto:${p.email}`}
+                  className="mt-1 block break-words text-sm underline underline-offset-4 hover:text-foreground"
+                >
+                  {p.email}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      </main>
+      <Connect lang={lang} />
+    </>
+  );
+}
 
 export function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -22,28 +131,37 @@ export function Figure({ src, alt, caption }: { src: string; alt: string; captio
   );
 }
 
-type Person = { name: string; email: string };
-
-const yasmin: Person = { name: "Yasmin Greenholts", email: "yasmin295g@gmail.com" };
-export const ori: Person = { name: "Ori Aharoni", email: "oriaharoni585@gmail.com" };
-export const omer: Person = { name: "Omer Barzilay", email: "omerbarzilay1@gmail.com" };
-
-export function Creators({ partners }: { partners: Person[] }) {
+export function Steps({
+  steps,
+  className = "space-y-5",
+}: {
+  steps: { title: string; text: string }[];
+  className?: string;
+}) {
   return (
-    <Section title="Project creators">
-      <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {[yasmin, ...partners].map((p) => (
-          <li key={p.email} className="min-w-0">
-            <span className="block font-semibold text-foreground">{p.name}</span>
-            <a
-              href={`mailto:${p.email}`}
-              className="mt-1 block break-words text-sm underline underline-offset-4 hover:text-foreground"
-            >
-              {p.email}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </Section>
+    <ol className={className}>
+      {steps.map((s, i) => (
+        <li key={s.title} className="grid grid-cols-[28px_minmax(0,1fr)] gap-x-3">
+          <span className="text-muted-foreground">{i + 1}</span>
+          <div>
+            <h3 className="font-semibold text-foreground">{s.title}</h3>
+            <p className="mt-1">{s.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+export function TextLink({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="font-semibold text-foreground underline underline-offset-4"
+    >
+      {children}
+    </a>
   );
 }

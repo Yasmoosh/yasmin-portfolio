@@ -8,13 +8,22 @@ import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
 export default defineConfig({
   tanstackStart: {
-    // Render as a client-side SPA: the build prerenders a static HTML shell that
-    // hydrates on the client. No SSR server is needed, so this can be hosted on
-    // static hosts like GitHub Pages. Emit the shell as index.html (instead of
-    // the default _shell.html) so it works as the site entry point.
+    // Prerender every page in both languages to its own static HTML file, so
+    // GitHub Pages can serve it and link previews read the right language.
+    // New pages are found by following the links on the site.
+    pages: [{ path: "/" }, { path: "/he" }],
+    prerender: {
+      enabled: true,
+      crawlLinks: true,
+      autoSubfolderIndex: false,
+      filter: ({ path }: { path: string }) => !path.includes("#"),
+    },
+    // Unknown addresses get an empty shell (404.html) and the client router
+    // shows the "page not found" screen in the right language.
     spa: {
       enabled: true,
-      prerender: { outputPath: "/index" },
+      maskPath: "/?shell",
+      prerender: { outputPath: "/404" },
     },
   },
   // Skip the Nitro server bundle entirely. Without it, TanStack Start uses its

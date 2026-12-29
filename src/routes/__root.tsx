@@ -1,7 +1,6 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
-  Link,
   createRootRouteWithContext,
   useRouter,
   HeadContent,
@@ -10,26 +9,30 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import { ThemeToggle } from "../components/ThemeToggle";
+import { LocalLink } from "../components/LocalLink";
+import { SiteNav } from "../components/SiteNav";
+import { ui } from "../content/ui";
+import { dirOf, localizePath, useCurrentPage } from "../lib/i18n";
 import { preferencesScript } from "../lib/preferences";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
+  const { lang } = useCurrentPage();
+  const t = ui[lang].notFound;
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
-        </p>
+        <h2 className="mt-4 text-xl font-semibold text-foreground">{t.title}</h2>
+        <p className="mt-2 text-sm text-muted-foreground">{t.text}</p>
         <div className="mt-6">
-          <Link
+          <LocalLink
             to="/"
+            lang={lang}
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            Go home
-          </Link>
+            {t.home}
+          </LocalLink>
         </div>
       </div>
     </div>
@@ -39,6 +42,8 @@ function NotFoundComponent() {
 function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   console.error(error);
   const router = useRouter();
+  const { lang } = useCurrentPage();
+  const t = ui[lang].error;
   useEffect(() => {
     reportLovableError(error, { boundary: "tanstack_root_error_component" });
   }, [error]);
@@ -46,12 +51,8 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          This page didn't load
-        </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong on our end. You can try refreshing or head back home.
-        </p>
+        <h1 className="text-xl font-semibold tracking-tight text-foreground">{t.title}</h1>
+        <p className="mt-2 text-sm text-muted-foreground">{t.text}</p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
             onClick={() => {
@@ -60,13 +61,13 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
             }}
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            Try again
+            {t.retry}
           </button>
           <a
-            href="/"
+            href={localizePath("/", lang)}
             className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
           >
-            Go home
+            {t.home}
           </a>
         </div>
       </div>
@@ -102,7 +103,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Heebo:wght@300..800&family=Montserrat:wght@300;400;500;600;700;800&display=swap",
       },
     ],
   }),
@@ -113,8 +114,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  const { lang } = useCurrentPage();
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang={lang} dir={dirOf(lang)} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: preferencesScript }} />
         <HeadContent />
@@ -124,163 +126,6 @@ function RootShell({ children }: { children: ReactNode }) {
         <Scripts />
       </body>
     </html>
-  );
-}
-
-function SiteNav() {
-  const linkCls =
-    "text-sm tracking-[0.18em] uppercase font-medium text-foreground/80 hover:text-foreground transition-colors";
-  return (
-    <header className="w-full bg-background">
-      <nav
-        aria-label="Main navigation"
-        className="relative mx-auto flex max-w-[1400px] items-center justify-between gap-4 px-4 py-4 sm:px-6 sm:py-6 lg:px-10 lg:py-8"
-      >
-        <Link
-          to="/"
-          className="whitespace-nowrap text-xs font-semibold uppercase tracking-[0.14em] text-foreground sm:text-sm sm:tracking-[0.18em]"
-        >
-          Yasmin Greenholts
-        </Link>
-        <ul className="hidden items-center gap-5 lg:flex xl:gap-10">
-          <li>
-            <Link to="/" activeOptions={{ exact: true }} className={linkCls}>
-              Home
-            </Link>
-          </li>
-          <li>
-            <a href="/#work" className={linkCls}>
-              PROJECTS
-            </a>
-          </li>
-          <li className="group relative">
-            <button type="button" className={`${linkCls} inline-flex items-center gap-1`}>
-              PLAY
-              <svg
-                width="10"
-                height="10"
-                viewBox="0 0 10 10"
-                fill="none"
-                className="transition-transform group-hover:rotate-180"
-                aria-hidden="true"
-              >
-                <path
-                  d="M1 3l4 4 4-4"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </button>
-            <div className="invisible absolute left-1/2 top-full z-20 -translate-x-1/2 pt-3 opacity-0 transition-all duration-150 group-hover:visible group-hover:opacity-100">
-              <div className="min-w-[140px] rounded-xl border border-border bg-background py-2 shadow-lg">
-                <Link
-                  to="/books"
-                  className="block px-4 py-2 text-sm tracking-[0.18em] uppercase font-medium text-foreground/80 hover:bg-hobby-books/40 hover:text-foreground"
-                >
-                  Books
-                </Link>
-                <Link
-                  to="/bees"
-                  className="block px-4 py-2 text-sm tracking-[0.18em] uppercase font-medium text-foreground/80 hover:bg-hobby-bees/40 hover:text-foreground"
-                >
-                  Bees
-                </Link>
-              </div>
-            </div>
-          </li>
-          <li>
-            <Link to="/about" className={linkCls}>
-              ABOUT
-            </Link>
-          </li>
-          <li>
-            <ThemeToggle label="Dark mode" />
-          </li>
-        </ul>
-        <div className="flex items-center gap-2 lg:hidden">
-          <ThemeToggle label="Dark mode" />
-          <details className="group relative">
-            <summary
-              aria-label="Toggle navigation menu"
-              className="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-full border border-border text-foreground transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-details-marker]:hidden"
-            >
-              <svg
-                width="22"
-                height="22"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                aria-hidden="true"
-              >
-                <path d="M4 7h16M4 12h16M4 17h16" />
-              </svg>
-            </summary>
-            <ul className="absolute right-0 top-full z-30 mt-3 flex min-w-52 flex-col gap-1 rounded-2xl border border-border bg-background p-2 shadow-xl">
-              <li>
-                <Link
-                  to="/"
-                  activeOptions={{ exact: true }}
-                  onClick={(event) =>
-                    event.currentTarget.closest("details")?.removeAttribute("open")
-                  }
-                  className="block rounded-xl px-4 py-3 text-sm font-medium uppercase tracking-[0.12em] text-foreground/80 transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                  Home
-                </Link>
-              </li>
-              <li>
-                <a
-                  href="/#work"
-                  onClick={(event) =>
-                    event.currentTarget.closest("details")?.removeAttribute("open")
-                  }
-                  className="block rounded-xl px-4 py-3 text-sm font-medium uppercase tracking-[0.12em] text-foreground/80 transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                  Projects
-                </a>
-              </li>
-              <li>
-                <Link
-                  to="/books"
-                  onClick={(event) =>
-                    event.currentTarget.closest("details")?.removeAttribute("open")
-                  }
-                  className="block rounded-xl px-4 py-3 text-sm font-medium uppercase tracking-[0.12em] text-foreground/80 transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                  Books
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/bees"
-                  onClick={(event) =>
-                    event.currentTarget.closest("details")?.removeAttribute("open")
-                  }
-                  className="block rounded-xl px-4 py-3 text-sm font-medium uppercase tracking-[0.12em] text-foreground/80 transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                  Bees
-                </Link>
-              </li>
-              <li>
-                <Link
-                  to="/about"
-                  onClick={(event) =>
-                    event.currentTarget.closest("details")?.removeAttribute("open")
-                  }
-                  className="block rounded-xl px-4 py-3 text-sm font-medium uppercase tracking-[0.12em] text-foreground/80 transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                  About
-                </Link>
-              </li>
-            </ul>
-          </details>
-        </div>
-      </nav>
-    </header>
   );
 }
 

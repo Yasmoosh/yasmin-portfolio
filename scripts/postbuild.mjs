@@ -1,12 +1,12 @@
 // Post-build step for static hosting (GitHub Pages).
 //
-// `vite build` (TanStack Start, SPA mode) emits:
+// `vite build` (TanStack Start, prerendered) emits:
 //   dist/client  -> the static site (index.html + hashed assets)
-//   dist/server  -> a server bundle only used to prerender the shell (not deployed)
+//   dist/server  -> a server bundle only used to prerender the pages (not deployed)
 //
 // This script flattens dist/client up into ./dist, drops the server bundle, and
 // adds the files GitHub Pages needs:
-//   - 404.html   : copy of index.html so client-side routes work on hard refresh
+//   - he/index.html : the Hebrew home page, next to its he/ folder
 //   - .nojekyll  : stop GitHub from stripping files/folders that start with "_"
 //   - CNAME      : carried over from the repo root for the custom domain
 //
@@ -16,7 +16,6 @@
 import {
   existsSync,
   copyFileSync,
-  mkdirSync,
   readFileSync,
   writeFileSync,
   renameSync,
@@ -59,96 +58,24 @@ for (const name of readdirSync(client)) {
 withRetry(() => rmSync(client, { recursive: true, force: true }));
 withRetry(() => rmSync(server, { recursive: true, force: true }));
 
-const indexHtml = join(dist, "index.html");
-if (!existsSync(indexHtml)) {
-  throw new Error(`Missing ${indexHtml} after build — SPA shell was not prerendered.`);
-}
+// "/he" shares its name with the he/ folder, so it needs an index.html inside it too.
+copyFileSync(join(dist, "he.html"), join(dist, "he", "index.html"));
 
-// SPA fallback: unknown paths (e.g. /about on refresh) get index.html and let
-// the client router take over.
-copyFileSync(indexHtml, join(dist, "404.html"));
-
-// Give every in-site page its own HTML file, so GitHub Pages serves it with a
-// 200 status (not the 404 fallback) and link previews show the right title.
-// When you add a route, add it here too.
-const SITE = "https://yasmin.greenholts.com";
-const pages = [
-  {
-    path: "about",
-    title: "About - Yasmin Greenholts",
-    description:
-      "Learning Technologies student at HIT with a background in instructional design, training leadership, and development.",
-  },
-  {
-    path: "books",
-    title: "Books - Yasmin's Recommendations",
-    description: "A curated gallery of books I've read and loved, with personal star ratings.",
-  },
-  {
-    path: "bees",
-    title: "Bees - Yasmin Greenholts",
-    description:
-      "A scrapbook from the hive: photos, clips, and notes on beekeeping and wild pollinators.",
-  },
-  {
-    path: "projects/packet-bistro",
-    title: "Packet Bistro - Yasmin Greenholts",
-    description:
-      "A pixel-art game that teaches the TCP/IP model through a busy restaurant. See how it was designed, from idea to final game.",
-    image: "/packet-bistro/preview.png",
-  },
-  {
-    path: "projects/blip",
-    title: "Blip - Yasmin Greenholts",
-    description:
-      "A site that teaches students body language for presentations. See how the design changed through feedback, from first version to final prototype.",
-    image: "/blip/preview.png",
-  },
-  {
-    path: "projects/attack-on-kraken",
-    title: "Attack on Kraken - Yasmin Greenholts",
-    description:
-      "A pirate sorting game and the authoring tool that lets teachers fill it with their own content. See how we designed and built both.",
-    image: "/attack-on-kraken/preview.jpg",
-  },
-];
-
-const escapeHtml = (text) =>
-  text.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
-
-function replaceTag(html, pattern, tag) {
-  if (!pattern.test(html)) throw new Error(`postbuild: ${pattern} not found in index.html`);
-  return html.replace(pattern, () => tag);
-}
-
-const shell = readFileSync(indexHtml, "utf8");
+// Fail the deployment rather than publish a page without its language or link preview.
+const pages = readdirSync(dist, { recursive: true })
+  .map((file) => file.replaceAll("\\", "/"))
+  .filter((file) => file.endsWith(".html") && file !== "404.html");
 for (const page of pages) {
-  const title = escapeHtml(page.title);
-  const description = escapeHtml(page.description);
-  let html = shell;
-  html = replaceTag(html, /<title>[^<]*<\/title>/, `<title>${title}</title>`);
-  html = replaceTag(
-    html,
-    /<meta name="description"[^>]*>/,
-    `<meta name="description" content="${description}"/>`,
-  );
-  html = replaceTag(
-    html,
-    /<meta property="og:title"[^>]*>/,
-    `<meta property="og:title" content="${title}"/>`,
-  );
-  html = replaceTag(
-    html,
-    /<meta property="og:description"[^>]*>/,
-    `<meta property="og:description" content="${description}"/>`,
-  );
-  let extra = `<meta property="og:url" content="${SITE}/${page.path}"/>`;
-  if (page.image) extra += `<meta property="og:image" content="${SITE}${page.image}"/>`;
-  html = replaceTag(html, /<\/head>/, `${extra}</head>`);
-  const file = join(dist, `${page.path}.html`);
-  mkdirSync(dirname(file), { recursive: true });
-  writeFileSync(file, html);
+  const html = readFileSync(join(dist, page), "utf8");
+  const lang = page === "he.html" || page.startsWith("he/") ? "he" : "en";
+  const required = [`lang="${lang}"`, "og:image", "og:url", "hrefLang"];
+  for (const text of required) {
+    if (!html.toLowerCase().includes(text.toLowerCase())) {
+      throw new Error(`postbuild: ${page} is missing ${text}`);
+    }
+  }
 }
+if (!existsSync(join(dist, "404.html"))) throw new Error("postbuild: 404.html was not generated");
 
 writeFileSync(join(dist, ".nojekyll"), "");
 
