@@ -41,7 +41,7 @@ const he: typeof en = {
     toggle: "פתיחה וסגירה של תפריט הניווט",
     home: "בית",
     projects: "פרויקטים",
-    play: "פנאי",
+    play: "תחביבים",
     books: "ספרים",
     bees: "דבורים",
     about: "אודות",
