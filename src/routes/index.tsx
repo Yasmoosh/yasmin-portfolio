@@ -23,8 +23,7 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "Yasmin Greenholts" },
       {
         property: "og:description",
-        content:
-          "Selected work in gamified learning, instructional design, and UI/UX.",
+        content: "Selected work in gamified learning, instructional design, and UI/UX.",
       },
     ],
   }),
@@ -43,7 +42,8 @@ type Project = {
 const projects: Project[] = [
   {
     title: "Packet Bistro",
-    subtitle: "A pixel-art game that teaches the TCP/IP model through a busy restaurant (Canvas & JS).",
+    subtitle:
+      "A pixel-art game that teaches the TCP/IP model through a busy restaurant (Canvas & JS).",
     page: "/projects/packet-bistro",
     image: "/packet-bistro.png",
     tile: "bg-tile-7",
@@ -106,7 +106,8 @@ const projects: Project[] = [
   },
   {
     title: "Cats & Dogs Adoption Site",
-    subtitle: "Interactive front-end and dynamic UI for a social-impact initiative (HTML, CSS & JS).",
+    subtitle:
+      "Interactive front-end and dynamic UI for a social-impact initiative (HTML, CSS & JS).",
     href: "https://yasmoosh.github.io/Adoption-Site/",
     image: img1.url,
     tile: "bg-tile-9",
@@ -120,19 +121,15 @@ const projects: Project[] = [
   },
 ];
 
-function HobbySpan({
-  children,
-  color,
-}: {
-  children: React.ReactNode;
-  color: string;
-}) {
+function HobbySpan({ children, color }: { children: React.ReactNode; color: string }) {
   return (
     <span
       className="relative inline-block cursor-default rounded-md px-1 transition-colors duration-300"
-      style={{
-        // use CSS var directly for hover; hover handled via inline style-less class:
-      }}
+      style={
+        {
+          // use CSS var directly for hover; hover handled via inline style-less class:
+        }
+      }
     >
       <span
         className="pointer-events-none absolute inset-0 -z-10 rounded-md opacity-0 transition-opacity duration-300 group-hover:opacity-100"
@@ -161,34 +158,24 @@ function Hero() {
           </span>
         </span>
         <span className="mt-2 block">
-          <span>I{" "}
-            <Hoverable color="hobby-design">design learning</Hoverable>
+          <span>
+            I <Hoverable color="hobby-design">design learning</Hoverable>
           </span>
           {", "}
           <Hoverable color="hobby-code">write code</Hoverable>
           {", "}
           <Hoverable color="hobby-books">read books</Hoverable>
           {", and "}
-          <Hoverable color="hobby-bees">keep bees</Hoverable>
-          .
+          <Hoverable color="hobby-bees">keep bees</Hoverable>.
         </span>
       </h1>
     </section>
   );
 }
 
-function Hoverable({
-  children,
-  color,
-}: {
-  children: React.ReactNode;
-  color: string;
-}) {
+function Hoverable({ children, color }: { children: React.ReactNode; color: string }) {
   return (
-    <span
-      className="hobby"
-      style={{ ["--hobby-bg" as string]: `var(--${color})` }}
-    >
+    <span className="hobby" style={{ ["--hobby-bg" as string]: `var(--${color})` }}>
       {children}
     </span>
   );
@@ -200,16 +187,14 @@ function About() {
       <p className="max-w-3xl text-lg leading-relaxed text-foreground/80 sm:text-xl">
         Hello! If you’ve landed here, you’re probably wondering who I am.
         <br />
-        Glad you asked, I’m a Learning Technologies & Instructional Design student
-        based in Israel, with a passion for code, pedagogy, and AI innovation. As a
-        designer and developer, I specialize in creating gamified learning
-        experiences, digital training modules, and integrating AI in my work.
+        Glad you asked, I’m a Learning Technologies & Instructional Design student based in Israel,
+        with a passion for code, pedagogy, and AI innovation. As a designer and developer, I
+        specialize in creating gamified learning experiences, digital training modules, and
+        integrating AI in my work.
       </p>
     </section>
   );
 }
-
-
 
 function ProjectCard({ project }: { project: Project }) {
   const inner = (
@@ -241,9 +226,7 @@ function ProjectCard({ project }: { project: Project }) {
         )}
       </div>
       <h3 className="text-lg font-semibold text-foreground">{project.title}</h3>
-      <p className="mt-2 text-sm leading-relaxed text-foreground/75">
-        {project.subtitle}
-      </p>
+      <p className="mt-2 text-sm leading-relaxed text-foreground/75">{project.subtitle}</p>
     </div>
   );
 
@@ -293,7 +276,6 @@ function Work() {
   );
 }
 
-
 function Home() {
   return (
     <main>
@@ -304,4 +286,3 @@ function Home() {
     </main>
   );
 }
-

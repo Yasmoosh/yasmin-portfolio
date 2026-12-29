@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-
 import img1 from "../assets/bees/image1.png.asset.json";
 import img2 from "../assets/bees/image2.png.asset.json";
 import img3 from "../assets/bees/image3.png.asset.json";
@@ -33,8 +32,7 @@ export const Route = createFileRoute("/bees")({
 });
 
 type MediaItem =
-  | { kind: "image"; src: string; alt: string }
-  | { kind: "video"; src: string; poster?: string };
+  { kind: "image"; src: string; alt: string } | { kind: "video"; src: string; poster?: string };
 
 const gallery: MediaItem[] = [
   { kind: "image", src: img1.url, alt: "Bee close-up" },
@@ -104,19 +102,16 @@ function BeesPage() {
             </span>
           </h1>
           <p className="mt-6 text-base leading-relaxed text-foreground/75">
-            My fascination with wild bees began during my agricultural work,
-            where I first witnessed the vital role of bumblebees in crop
-            pollination. Driven by curiosity, I took a beekeeping course, got
-            my own educational hive, and dove deep into bee biology and their
+            My fascination with wild bees began during my agricultural work, where I first witnessed
+            the vital role of bumblebees in crop pollination. Driven by curiosity, I took a
+            beekeeping course, got my own educational hive, and dove deep into bee biology and their
             critical ecological impact.
           </p>
           <p className="mt-4 text-base leading-relaxed text-foreground/75">
-            Learning about the global threat of wild bee extinction - often
-            worsened by the over-crowding of honeybee hives, which spreads
-            diseases - changed everything for me. Today, my backyard hive
-            isn't just a hobby; it's my personal commitment to protecting
-            these incredible pollinators and raising awareness about
-            ecological balance.
+            Learning about the global threat of wild bee extinction - often worsened by the
+            over-crowding of honeybee hives, which spreads diseases - changed everything for me.
+            Today, my backyard hive isn't just a hobby; it's my personal commitment to protecting
+            these incredible pollinators and raising awareness about ecological balance.
           </p>
         </header>
 
@@ -134,4 +129,3 @@ function BeesPage() {
     </>
   );
 }
-

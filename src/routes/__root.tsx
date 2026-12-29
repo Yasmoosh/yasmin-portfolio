@@ -145,7 +145,11 @@ function SiteNav() {
               Home
             </Link>
           </li>
-          <li><a href="/#work" className={linkCls}>PROJECTS</a></li>
+          <li>
+            <a href="/#work" className={linkCls}>
+              PROJECTS
+            </a>
+          </li>
           <li className="group relative">
             <button type="button" className={`${linkCls} inline-flex items-center gap-1`}>
               PLAY
@@ -157,22 +161,36 @@ function SiteNav() {
                 className="transition-transform group-hover:rotate-180"
                 aria-hidden="true"
               >
-                <path d="M1 3l4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                <path
+                  d="M1 3l4 4 4-4"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
               </svg>
             </button>
             <div className="invisible absolute left-1/2 top-full z-20 -translate-x-1/2 pt-3 opacity-0 transition-all duration-150 group-hover:visible group-hover:opacity-100">
               <div className="min-w-[140px] rounded-xl border border-border bg-background py-2 shadow-lg">
-                <Link to="/books" className="block px-4 py-2 text-sm tracking-[0.18em] uppercase font-medium text-foreground/80 hover:bg-hobby-books/40 hover:text-foreground">
+                <Link
+                  to="/books"
+                  className="block px-4 py-2 text-sm tracking-[0.18em] uppercase font-medium text-foreground/80 hover:bg-hobby-books/40 hover:text-foreground"
+                >
                   Books
                 </Link>
-                <Link to="/bees" className="block px-4 py-2 text-sm tracking-[0.18em] uppercase font-medium text-foreground/80 hover:bg-hobby-bees/40 hover:text-foreground">
+                <Link
+                  to="/bees"
+                  className="block px-4 py-2 text-sm tracking-[0.18em] uppercase font-medium text-foreground/80 hover:bg-hobby-bees/40 hover:text-foreground"
+                >
                   Bees
                 </Link>
               </div>
             </div>
           </li>
           <li>
-            <Link to="/about" className={linkCls}>ABOUT</Link>
+            <Link to="/about" className={linkCls}>
+              ABOUT
+            </Link>
           </li>
         </ul>
         <details className="group relative lg:hidden">
@@ -198,9 +216,7 @@ function SiteNav() {
               <Link
                 to="/"
                 activeOptions={{ exact: true }}
-                onClick={(event) =>
-                  event.currentTarget.closest("details")?.removeAttribute("open")
-                }
+                onClick={(event) => event.currentTarget.closest("details")?.removeAttribute("open")}
                 className="block rounded-xl px-4 py-3 text-sm font-medium uppercase tracking-[0.12em] text-foreground/80 transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 Home
@@ -209,9 +225,7 @@ function SiteNav() {
             <li>
               <a
                 href="/#work"
-                onClick={(event) =>
-                  event.currentTarget.closest("details")?.removeAttribute("open")
-                }
+                onClick={(event) => event.currentTarget.closest("details")?.removeAttribute("open")}
                 className="block rounded-xl px-4 py-3 text-sm font-medium uppercase tracking-[0.12em] text-foreground/80 transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 Projects
@@ -220,9 +234,7 @@ function SiteNav() {
             <li>
               <Link
                 to="/books"
-                onClick={(event) =>
-                  event.currentTarget.closest("details")?.removeAttribute("open")
-                }
+                onClick={(event) => event.currentTarget.closest("details")?.removeAttribute("open")}
                 className="block rounded-xl px-4 py-3 text-sm font-medium uppercase tracking-[0.12em] text-foreground/80 transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 Books
@@ -231,9 +243,7 @@ function SiteNav() {
             <li>
               <Link
                 to="/bees"
-                onClick={(event) =>
-                  event.currentTarget.closest("details")?.removeAttribute("open")
-                }
+                onClick={(event) => event.currentTarget.closest("details")?.removeAttribute("open")}
                 className="block rounded-xl px-4 py-3 text-sm font-medium uppercase tracking-[0.12em] text-foreground/80 transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 Bees
@@ -242,9 +252,7 @@ function SiteNav() {
             <li>
               <Link
                 to="/about"
-                onClick={(event) =>
-                  event.currentTarget.closest("details")?.removeAttribute("open")
-                }
+                onClick={(event) => event.currentTarget.closest("details")?.removeAttribute("open")}
                 className="block rounded-xl px-4 py-3 text-sm font-medium uppercase tracking-[0.12em] text-foreground/80 transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 About
@@ -256,7 +264,6 @@ function SiteNav() {
     </header>
   );
 }
-
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
@@ -270,4 +277,3 @@ function RootComponent() {
     </QueryClientProvider>
   );
 }
-

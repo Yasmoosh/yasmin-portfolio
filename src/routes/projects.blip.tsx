@@ -35,10 +35,22 @@ const facts = [
 
 const journey = [
   { title: "See why it matters", text: "A short video shows the difference body language makes." },
-  { title: "Check yourself", text: "Five questions about confidence and knowledge, each with a personal response." },
-  { title: "Learn the principles", text: "Six basics of body language, each with its own short video." },
-  { title: "Get practical tips", text: "Quick advice for presenting, and flip cards for handling fear and pressure." },
-  { title: "Take it with you", text: "A preparation checklist and a feedback form to download and use in real life." },
+  {
+    title: "Check yourself",
+    text: "Five questions about confidence and knowledge, each with a personal response.",
+  },
+  {
+    title: "Learn the principles",
+    text: "Six basics of body language, each with its own short video.",
+  },
+  {
+    title: "Get practical tips",
+    text: "Quick advice for presenting, and flip cards for handling fear and pressure.",
+  },
+  {
+    title: "Take it with you",
+    text: "A preparation checklist and a feedback form to download and use in real life.",
+  },
 ];
 
 const colors = [
@@ -133,9 +145,9 @@ function BlipPage() {
             reacting to your answer.
           </p>
           <p>
-            His replies appear in speech bubbles, so feedback feels like it comes from a person.
-            The typography follows the same idea: handwriting for a friendly, informal tone, and a
-            clean typeface for instructions and explanations.
+            His replies appear in speech bubbles, so feedback feels like it comes from a person. The
+            typography follows the same idea: handwriting for a friendly, informal tone, and a clean
+            typeface for instructions and explanations.
           </p>
           <div className="!mt-8">
             <Figure
@@ -149,8 +161,8 @@ function BlipPage() {
         <Section title="Rethinking the quiz">
           <p>
             The self-check went through three versions. The first used heavy round emojis that
-            didn't fit the site, and the question disappeared once feedback arrived, so users had
-            to remember what they were asked.
+            didn't fit the site, and the question disappeared once feedback arrived, so users had to
+            remember what they were asked.
           </p>
           <p>
             Next we tried a slider. It looked cleaner, and the question stayed visible next to the
@@ -158,32 +170,51 @@ function BlipPage() {
             prototype.
           </p>
           <div className="!mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2">
-            <Figure src="/blip/quiz-v1.png" alt="First quiz version with large round emojis" caption="Version 1: round emojis" />
-            <Figure src="/blip/quiz-v2.png" alt="Second quiz version with a red slider" caption="Version 2: slider" />
+            <Figure
+              src="/blip/quiz-v1.png"
+              alt="First quiz version with large round emojis"
+              caption="Version 1: round emojis"
+            />
+            <Figure
+              src="/blip/quiz-v2.png"
+              alt="Second quiz version with a red slider"
+              caption="Version 2: slider"
+            />
           </div>
           <p className="!mt-8">
             The final version returns to buttons and keeps what worked: hand-drawn faces, a text
             label on every option, named navigation arrows, and the question and response shown
             together.
           </p>
-          <Figure src="/blip/quiz-final.png" alt="Final quiz with three labeled face buttons and the guide's response" caption="Final version" />
+          <Figure
+            src="/blip/quiz-final.png"
+            alt="Final quiz with three labeled face buttons and the guide's response"
+            caption="Final version"
+          />
         </Section>
 
         <Section title="Six principles, six poses">
           <p>
-            Voice, movement, hands, gaze, confidence and enthusiasm. In Hebrew, their first
-            letters form an acronym that is easy to remember.
+            Voice, movement, hands, gaze, confidence and enthusiasm. In Hebrew, their first letters
+            form an acronym that is easy to remember.
           </p>
           <p>
-            At first the letters surrounded one figure who had to change with each of them, and
-            the interaction felt messy. The solution was to give every principle its own
-            silhouette. Hover over one and it lights up in the matching pose. Click it and a short
-            video opens.
+            At first the letters surrounded one figure who had to change with each of them, and the
+            interaction felt messy. The solution was to give every principle its own silhouette.
+            Hover over one and it lights up in the matching pose. Click it and a short video opens.
           </p>
           <div className="!mt-8 space-y-8">
-            <Figure src="/blip/principles-hover.png" alt="Six silhouettes in a row, with the voice pose lit up in color" caption="Final version, with “voice” highlighted" />
+            <Figure
+              src="/blip/principles-hover.png"
+              alt="Six silhouettes in a row, with the voice pose lit up in color"
+              caption="Final version, with “voice” highlighted"
+            />
             <div className="sm:max-w-[50%]">
-              <Figure src="/blip/principles-v1.png" alt="First version with letters around a single figure" caption="Version 1: one figure, six letters" />
+              <Figure
+                src="/blip/principles-v1.png"
+                alt="First version with letters around a single figure"
+                caption="Version 1: one figure, six letters"
+              />
             </div>
           </div>
         </Section>
@@ -197,20 +228,32 @@ function BlipPage() {
           <ul className="!mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
             {colors.map((c) => (
               <li key={c.hex}>
-                <span className="block h-20 rounded-xl" style={{ backgroundColor: c.hex }} aria-hidden="true" />
+                <span
+                  className="block h-20 rounded-xl"
+                  style={{ backgroundColor: c.hex }}
+                  aria-hidden="true"
+                />
                 <span className="mt-3 block font-semibold text-foreground">{c.name}</span>
                 <span className="block text-sm">{c.use}</span>
               </li>
             ))}
           </ul>
           <p className="!mt-8">
-            In peer review, the site was described as a little crowded. We removed many of the decorative stars,
-            replaced the sharp ones with softer, hand-drawn shapes, and swapped generic icons for
-            illustrated ones with a short label under each.
+            In peer review, the site was described as a little crowded. We removed many of the
+            decorative stars, replaced the sharp ones with softer, hand-drawn shapes, and swapped
+            generic icons for illustrated ones with a short label under each.
           </p>
           <div className="!mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2">
-            <Figure src="/blip/tips-v1.png" alt="Early tips page with solid icons, no labels and several stars" caption="Before" />
-            <Figure src="/blip/tips-final.png" alt="Final tips page with illustrated icons and labels" caption="After" />
+            <Figure
+              src="/blip/tips-v1.png"
+              alt="Early tips page with solid icons, no labels and several stars"
+              caption="Before"
+            />
+            <Figure
+              src="/blip/tips-final.png"
+              alt="Final tips page with illustrated icons and labels"
+              caption="After"
+            />
           </div>
         </Section>
 
@@ -230,8 +273,8 @@ function BlipPage() {
             grid adds to a design, even when nobody notices it.
           </p>
           <p>
-            And sometimes less precise is better. The slightly imperfect, hand-drawn stars gave
-            the site the lightness that the polished ones didn't.
+            And sometimes less precise is better. The slightly imperfect, hand-drawn stars gave the
+            site the lightness that the polished ones didn't.
           </p>
           <p>
             <a

@@ -6,7 +6,9 @@ export function Section({ title, children }: { title: string; children: ReactNod
   return (
     <section className="grid grid-cols-1 gap-5 border-t border-border py-12 sm:py-16 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-12">
       <h2 className="text-2xl font-semibold tracking-tight text-foreground">{title}</h2>
-      <div className="min-w-0 space-y-5 text-base leading-relaxed text-foreground/80">{children}</div>
+      <div className="min-w-0 space-y-5 text-base leading-relaxed text-foreground/80">
+        {children}
+      </div>
     </section>
   );
 }

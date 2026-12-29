@@ -2,16 +2,13 @@ import { Mail, Linkedin } from "lucide-react";
 
 export function Connect() {
   return (
-    <section
-      id="contact"
-      className="mx-auto max-w-6xl px-6 pb-28 pt-8 text-center"
-    >
+    <section id="contact" className="mx-auto max-w-6xl px-6 pb-28 pt-8 text-center">
       <h2 className="text-sm font-semibold uppercase tracking-[0.18em] text-foreground">
         Let's connect!
       </h2>
       <p className="mx-auto mt-4 max-w-xl text-base text-muted-foreground">
-        Open to collaborations, job offers, and thoughtful projects in learning
-        design and technology.
+        Open to collaborations, job offers, and thoughtful projects in learning design and
+        technology.
       </p>
       <div className="mt-10 flex items-center justify-center gap-4">
         <a

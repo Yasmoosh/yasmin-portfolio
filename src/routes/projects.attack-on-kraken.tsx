@@ -28,22 +28,49 @@ export const Route = createFileRoute("/projects/attack-on-kraken")({
 const facts = [
   { label: "Audience", value: "Students in grades 7–9 and their teachers" },
   { label: "Team", value: "Three-person course project, 2026" },
-  { label: "My role", value: "Developed the authoring tool, contributed to the game's code and design" },
+  {
+    label: "My role",
+    value: "Developed the authoring tool, contributed to the game's code and design",
+  },
   { label: "Built with", value: "Unity, C#, Blazor, Figma" },
 ];
 
 const play = [
-  { title: "Enter a code", text: "Each game has its own code, so a teacher can send a class straight to the right content." },
-  { title: "Aim and fire", text: "Every item is a cannonball and every category is a tentacle. The player decides where the item belongs and fires." },
-  { title: "See what happened", text: "The Kraken and the pirate react right away. A wrong answer sends the item back into the mix for another try." },
-  { title: "Review", text: "The summary shows every item by category, with a different color for those answered correctly the first time." },
+  {
+    title: "Enter a code",
+    text: "Each game has its own code, so a teacher can send a class straight to the right content.",
+  },
+  {
+    title: "Aim and fire",
+    text: "Every item is a cannonball and every category is a tentacle. The player decides where the item belongs and fires.",
+  },
+  {
+    title: "See what happened",
+    text: "The Kraken and the pirate react right away. A wrong answer sends the item back into the mix for another try.",
+  },
+  {
+    title: "Review",
+    text: "The summary shows every item by category, with a different color for those answered correctly the first time.",
+  },
 ];
 
 const rules = [
-  { rule: "At least 2 categories with 2 items each", reason: "A game can't be published if it's too thin to be a challenge." },
-  { rule: "Up to 6 categories with 6 items each", reason: "Limits overload and helps teachers focus on what matters." },
-  { rule: "15, 30 or 45 seconds per item, or no limit", reason: "Teachers control the pressure and the difficulty." },
-  { rule: "Images up to 500 KB", reason: "Games load quickly and run well on students' computers." },
+  {
+    rule: "At least 2 categories with 2 items each",
+    reason: "A game can't be published if it's too thin to be a challenge.",
+  },
+  {
+    rule: "Up to 6 categories with 6 items each",
+    reason: "Limits overload and helps teachers focus on what matters.",
+  },
+  {
+    rule: "15, 30 or 45 seconds per item, or no limit",
+    reason: "Teachers control the pressure and the difficulty.",
+  },
+  {
+    rule: "Images up to 500 KB",
+    reason: "Games load quickly and run well on students' computers.",
+  },
 ];
 
 function KrakenPage() {
@@ -105,8 +132,8 @@ function KrakenPage() {
             the learning.
           </p>
           <p>
-            We also didn't want to build a game about one topic. Teachers needed to create their
-            own versions, in any subject, with no programming knowledge. So the project became two
+            We also didn't want to build a game about one topic. Teachers needed to create their own
+            versions, in any subject, with no programming knowledge. So the project became two
             connected products: a game and an editor.
           </p>
         </Section>
@@ -125,8 +152,8 @@ function KrakenPage() {
           </ol>
           <p>
             The Kraken's life bar is also the progress bar: it shows how many items are left to
-            sort. Immediate feedback and second chances let students learn by trial and error,
-            and the timer keeps the game moving if they get stuck.
+            sort. Immediate feedback and second chances let students learn by trial and error, and
+            the timer keeps the game moving if they get stuck.
           </p>
         </Section>
 
@@ -136,9 +163,7 @@ function KrakenPage() {
             game, add categories and items as text or images, set the timer, and publish it with a
             code.
           </p>
-          <p>
-            The editor guides teachers toward a good activity through a few simple rules:
-          </p>
+          <p>The editor guides teachers toward a good activity through a few simple rules:</p>
           <ul className="!mt-8 divide-y divide-border border-y border-border">
             {rules.map((r) => (
               <li key={r.rule} className="grid grid-cols-1 gap-1 py-4 sm:grid-cols-2 sm:gap-6">
@@ -153,8 +178,8 @@ function KrakenPage() {
           </p>
           <p>
             The editor also protects their work. Deleting always asks for confirmation, leaving with
-            unsaved changes shows a warning, and errors appear in plain language. It
-            shares the game's pirate world, so creating content feels like part of the adventure.
+            unsaved changes shows a warning, and errors appear in plain language. It shares the
+            game's pirate world, so creating content feels like part of the adventure.
           </p>
           <div className="!mt-8">
             <Figure
@@ -182,8 +207,16 @@ function KrakenPage() {
             simplified the background and gave every object on screen a reason to be there.
           </p>
           <div className="!mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2">
-            <Figure src="/attack-on-kraken/opening-v1.jpg" alt="First opening screen: a stormy, detailed scene with a small code field" caption="Opening screen, before" />
-            <Figure src="/attack-on-kraken/opening-final.jpg" alt="Final opening screen: a calmer scene with a large code panel and sample codes" caption="After: more room for the code, with sample games to try" />
+            <Figure
+              src="/attack-on-kraken/opening-v1.jpg"
+              alt="First opening screen: a stormy, detailed scene with a small code field"
+              caption="Opening screen, before"
+            />
+            <Figure
+              src="/attack-on-kraken/opening-final.jpg"
+              alt="Final opening screen: a calmer scene with a large code panel and sample codes"
+              caption="After: more room for the code, with sample games to try"
+            />
           </div>
           <p className="!mt-8">
             A pyramid of cannonballs kept raising questions about what it was for. We replaced it
@@ -191,8 +224,16 @@ function KrakenPage() {
             player.
           </p>
           <div className="!mt-8 grid grid-cols-1 items-start gap-6 sm:grid-cols-2">
-            <Figure src="/attack-on-kraken/deck-v1.jpg" alt="Early deck with a large pyramid of cannonballs" caption="Before" />
-            <Figure src="/attack-on-kraken/deck-final.jpg" alt="Final deck with an open treasure chest showing the instructions" caption="After" />
+            <Figure
+              src="/attack-on-kraken/deck-v1.jpg"
+              alt="Early deck with a large pyramid of cannonballs"
+              caption="Before"
+            />
+            <Figure
+              src="/attack-on-kraken/deck-final.jpg"
+              alt="Final deck with an open treasure chest showing the instructions"
+              caption="After"
+            />
           </div>
         </Section>
 
@@ -200,8 +241,8 @@ function KrakenPage() {
           <div className="grid grid-cols-1 items-center gap-8 sm:grid-cols-[minmax(0,1fr)_220px]">
             <p>
               Our lecturer suggested making the settings buttons feel like part of the story. We
-              gave them to a parrot: he holds pause and mute like pocket watches, and when the
-              sound is off, his beak is tied shut.
+              gave them to a parrot: he holds pause and mute like pocket watches, and when the sound
+              is off, his beak is tied shut.
             </p>
             <img
               src="/attack-on-kraken/parrot.jpg"
@@ -216,7 +257,11 @@ function KrakenPage() {
             battle.
           </p>
           <div className="!mt-8">
-            <Figure src="/attack-on-kraken/opening-animation.jpg" alt="Scene from the opening film: the Kraken rises behind a frightened pirate" caption="From the opening film" />
+            <Figure
+              src="/attack-on-kraken/opening-animation.jpg"
+              alt="Scene from the opening film: the Kraken rises behind a frightened pirate"
+              caption="From the opening film"
+            />
           </div>
         </Section>
 
@@ -227,8 +272,16 @@ function KrakenPage() {
             one, which freed space for the part that matters.
           </p>
           <div className="!mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2">
-            <Figure src="/attack-on-kraken/summary-v1.jpg" alt="Early summary with small results inside a decorated scroll" caption="Before" />
-            <Figure src="/attack-on-kraken/summary-final.jpg" alt="Final summary with large, readable results by category" caption="After" />
+            <Figure
+              src="/attack-on-kraken/summary-v1.jpg"
+              alt="Early summary with small results inside a decorated scroll"
+              caption="Before"
+            />
+            <Figure
+              src="/attack-on-kraken/summary-final.jpg"
+              alt="Final summary with large, readable results by category"
+              caption="After"
+            />
           </div>
         </Section>
 
@@ -240,9 +293,9 @@ function KrakenPage() {
           </p>
           <p>
             The most interesting challenge was the editor's logic: what should happen when someone
-            edits, replaces or deletes something, and how to make it feel simple. Working closely
-            as a team, with each of us leading a part, let us take the project further than any of
-            us could have alone.
+            edits, replaces or deletes something, and how to make it feel simple. Working closely as
+            a team, with each of us leading a part, let us take the project further than any of us
+            could have alone.
           </p>
           <p>
             <a

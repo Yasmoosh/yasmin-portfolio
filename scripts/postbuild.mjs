@@ -127,9 +127,21 @@ for (const page of pages) {
   const description = escapeHtml(page.description);
   let html = shell;
   html = replaceTag(html, /<title>[^<]*<\/title>/, `<title>${title}</title>`);
-  html = replaceTag(html, /<meta name="description"[^>]*>/, `<meta name="description" content="${description}"/>`);
-  html = replaceTag(html, /<meta property="og:title"[^>]*>/, `<meta property="og:title" content="${title}"/>`);
-  html = replaceTag(html, /<meta property="og:description"[^>]*>/, `<meta property="og:description" content="${description}"/>`);
+  html = replaceTag(
+    html,
+    /<meta name="description"[^>]*>/,
+    `<meta name="description" content="${description}"/>`,
+  );
+  html = replaceTag(
+    html,
+    /<meta property="og:title"[^>]*>/,
+    `<meta property="og:title" content="${title}"/>`,
+  );
+  html = replaceTag(
+    html,
+    /<meta property="og:description"[^>]*>/,
+    `<meta property="og:description" content="${description}"/>`,
+  );
   let extra = `<meta property="og:url" content="${SITE}/${page.path}"/>`;
   if (page.image) extra += `<meta property="og:image" content="${SITE}${page.image}"/>`;
   html = replaceTag(html, /<\/head>/, `${extra}</head>`);

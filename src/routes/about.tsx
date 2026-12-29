@@ -151,9 +151,7 @@ function TimelineSection({ title, entries }: { title: string; entries: Entry[] }
           >
             <div className="text-sm font-medium text-muted-foreground">{e.year}</div>
             <div className="min-w-0">
-              <h3 className="text-lg font-semibold text-foreground sm:text-xl">
-                {e.title}
-              </h3>
+              <h3 className="text-lg font-semibold text-foreground sm:text-xl">{e.title}</h3>
               <p className="mt-1 text-sm text-muted-foreground">
                 {e.org}
                 {e.dates ? ` · ${e.dates}` : ""}
@@ -180,13 +178,12 @@ function About() {
       <SkillsMarquee />
       <section className="mx-auto max-w-3xl px-6 pt-8">
         <p className="text-lg leading-relaxed text-foreground/85 sm:text-xl">
-          👋 Hi, I'm Yasmin, a third-year Learning Technologies student at HIT
-          specializing in instructional design. I combine a strong background
-          in leadership and complex training operations with hands-on experience
-          in digital learning development and programming. I enjoy turning
-          complex ideas into clear, engaging, and interactive learning
-          experiences, and exploring how emerging technologies and AI can make
-          learning more adaptive and accessible.
+          👋 Hi, I'm Yasmin, a third-year Learning Technologies student at HIT specializing in
+          instructional design. I combine a strong background in leadership and complex training
+          operations with hands-on experience in digital learning development and programming. I
+          enjoy turning complex ideas into clear, engaging, and interactive learning experiences,
+          and exploring how emerging technologies and AI can make learning more adaptive and
+          accessible.
         </p>
       </section>
 
@@ -199,4 +196,3 @@ function About() {
     </main>
   );
 }
-

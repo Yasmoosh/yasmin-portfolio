@@ -33,8 +33,7 @@ export const Route = createFileRoute("/books")({
       { property: "og:title", content: "Books - Yasmin's Recommendations" },
       {
         property: "og:description",
-        content:
-          "A curated gallery of books I've read and loved, with personal star ratings.",
+        content: "A curated gallery of books I've read and loved, with personal star ratings.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -58,8 +57,18 @@ const books: Book[] = [
   { title: "Dungeon Crawler Carl", author: "Matt Dinniman", rating: 5, image: b4.url },
   { title: "The Well of Ascension", author: "Brandon Sanderson", rating: 5, image: b13.url },
   { title: "The Final Empire", author: "Brandon Sanderson", rating: 5, image: b15.url },
-  { title: "Emily Wilde's Encyclopaedia of Faeries", author: "Heather Fawcett", rating: 3.75, image: b1.url },
-  { title: "Atlas: The Story of Pa Salt", author: "Harry Whittaker, Lucinda Riley", rating: 4.75, image: b2.url },
+  {
+    title: "Emily Wilde's Encyclopaedia of Faeries",
+    author: "Heather Fawcett",
+    rating: 3.75,
+    image: b1.url,
+  },
+  {
+    title: "Atlas: The Story of Pa Salt",
+    author: "Harry Whittaker, Lucinda Riley",
+    rating: 4.75,
+    image: b2.url,
+  },
   { title: "The Secret Garden", author: "Frances Hodgson Burnett", rating: 3.5, image: b20.url },
   { title: "The Seven Sisters", author: "Lucinda Riley", rating: 4.5, image: b14.url },
   { title: "The Gardener's Year", author: "Karel Čapek", rating: 4, image: b3.url },
@@ -75,7 +84,10 @@ const books: Book[] = [
 
 // Deterministic per-index vertical offset for a staggered, non-grid feel.
 const offsets = [0, 24, 8, 32, 0, 20, 12, 28, 4, 16, 0, 24, 8, 32, 4, 20, 12, 28, 0, 16];
-const widths = [180, 210, 170, 200, 190, 220, 180, 200, 175, 205, 195, 185, 210, 180, 200, 190, 215, 175, 205, 195];
+const widths = [
+  180, 210, 170, 200, 190, 220, 180, 200, 175, 205, 195, 185, 210, 180, 200, 190, 215, 175, 205,
+  195,
+];
 
 function Stars({ rating }: { rating: number }) {
   const full = Math.floor(rating);
@@ -84,13 +96,20 @@ function Stars({ rating }: { rating: number }) {
   const totalFull = full + extraFull;
   const empty = 5 - totalFull - (half ? 1 : 0);
   return (
-    <div className="flex items-center gap-0.5 text-[0.9rem] leading-none" aria-label={`${rating} out of 5`}>
+    <div
+      className="flex items-center gap-0.5 text-[0.9rem] leading-none"
+      aria-label={`${rating} out of 5`}
+    >
       {Array.from({ length: totalFull }).map((_, i) => (
-        <span key={`f${i}`} className="text-[hsl(45_90%_50%)]">★</span>
+        <span key={`f${i}`} className="text-[hsl(45_90%_50%)]">
+          ★
+        </span>
       ))}
       {half && <span className="text-[hsl(45_90%_50%)]">⯨</span>}
       {Array.from({ length: empty }).map((_, i) => (
-        <span key={`e${i}`} className="text-foreground/20">★</span>
+        <span key={`e${i}`} className="text-foreground/20">
+          ★
+        </span>
       ))}
       <span className="ml-1.5 text-xs text-foreground/60">{rating}</span>
     </div>
@@ -118,9 +137,7 @@ function BookCard({ book, i }: { book: Book; i: number }) {
           />
         </div>
         <div className="mt-3 px-1">
-          <h3 className="text-sm font-semibold leading-snug text-foreground">
-            {book.title}
-          </h3>
+          <h3 className="text-sm font-semibold leading-snug text-foreground">{book.title}</h3>
           <p className="mt-0.5 text-xs text-foreground/60">{book.author}</p>
           <div className="mt-1.5">
             <Stars rating={book.rating} />
@@ -150,9 +167,8 @@ function BooksPage() {
             I've loved
           </h1>
           <p className="mt-4 text-base leading-relaxed text-foreground/70">
-            A scattered shelf of recent reads - mostly fantasy, some literary
-            fiction, and the occasional non-fiction detour. Ratings are entirely
-            my own and change with my mood.
+            A scattered shelf of recent reads - mostly fantasy, some literary fiction, and the
+            occasional non-fiction detour. Ratings are entirely my own and change with my mood.
           </p>
         </header>
 
@@ -170,4 +186,3 @@ function BooksPage() {
     </>
   );
 }
-
