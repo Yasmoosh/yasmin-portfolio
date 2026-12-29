@@ -150,7 +150,7 @@ export const projects: Project[] = [
     tile: "tile-5",
   },
   {
-    title: { en: "Short Film: Following Wild Bees", he: "סרט קצר – עוקץ הדבורה" },
+    title: { en: "Short Film: Following Wild Bees", he: "סרט קצר – עוקץ דבורת הדבש" },
     subtitle: {
       en: "Script, production and editing of a short film on wild bees' ecological role.",
       he: "תסריט, הפקה ועריכה של סרט קצר על התפקיד האקולוגי של דבורי הבר.",
