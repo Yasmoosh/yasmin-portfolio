@@ -178,12 +178,8 @@ function About() {
       <SkillsMarquee />
       <section className="mx-auto max-w-3xl px-6 pt-8">
         <p className="text-lg leading-relaxed text-foreground/85 sm:text-xl">
-          👋 Hi, I'm Yasmin, a third-year Learning Technologies student at HIT specializing in
-          instructional design. I combine a strong background in leadership and complex training
-          operations with hands-on experience in digital learning development and programming. I
-          enjoy turning complex ideas into clear, engaging, and interactive learning experiences,
-          and exploring how emerging technologies and AI can make learning more adaptive and
-          accessible.
+          👋 Hi, I'm Yasmin. I went from leading training in the Navy to designing and coding
+          digital learning. What I love most is making complex ideas clear and interactive.
         </p>
       </section>
 

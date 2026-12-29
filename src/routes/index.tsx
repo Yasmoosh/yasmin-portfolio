@@ -185,12 +185,8 @@ function About() {
   return (
     <section id="about" className="mx-auto max-w-6xl px-6 pb-20 text-left">
       <p className="max-w-3xl text-lg leading-relaxed text-foreground/80 sm:text-xl">
-        Hello! If you’ve landed here, you’re probably wondering who I am.
-        <br />
-        Glad you asked, I’m a Learning Technologies & Instructional Design student based in Israel,
-        with a passion for code, pedagogy, and AI innovation. As a designer and developer, I
-        specialize in creating gamified learning experiences, digital training modules, and
-        integrating AI in my work.
+        I'm a Learning Technologies student based in Israel. I create learning games, digital
+        courses, and interactive tools, combining pedagogy, code, and AI.
       </p>
     </section>
   );
