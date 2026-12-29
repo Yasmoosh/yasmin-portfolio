@@ -142,8 +142,8 @@ function HobbySpan({ children, color }: { children: React.ReactNode; color: stri
 
 function Hero() {
   return (
-    <section className="mx-auto max-w-6xl px-4 pb-12 pt-12 sm:px-6 sm:pb-24 sm:pt-24">
-      <h1 className="text-[clamp(2.5rem,9vw,4.5rem)] font-semibold leading-[1.08] tracking-tight text-foreground sm:text-6xl sm:leading-[1.15] md:text-[5.25rem]">
+    <section className="mx-auto max-w-6xl px-4 pb-4 pt-4 sm:px-6 sm:pb-5 sm:pt-6">
+      <h1 className="text-[1.875rem] font-semibold leading-[1.2] tracking-tight text-foreground sm:text-4xl sm:leading-[1.25] md:text-[2.75rem]">
         <span className="block">
           Hi, I'm{" "}
           <span
@@ -157,7 +157,7 @@ function Hero() {
             Yasmin
           </span>
         </span>
-        <span className="mt-2 block">
+        <span className="mt-1 block">
           <span>
             I <Hoverable color="hobby-design">design learning</Hoverable>
           </span>
@@ -183,8 +183,8 @@ function Hoverable({ children, color }: { children: React.ReactNode; color: stri
 
 function About() {
   return (
-    <section id="about" className="mx-auto max-w-6xl px-6 pb-20 text-left">
-      <p className="max-w-3xl text-lg leading-relaxed text-foreground/80 sm:text-xl">
+    <section id="about" className="mx-auto max-w-6xl px-4 pb-8 text-start sm:px-6 sm:pb-9">
+      <p className="max-w-3xl text-base leading-relaxed text-foreground/80 sm:text-lg">
         I'm a Learning Technologies student based in Israel. I create learning games, digital
         courses, and interactive tools, combining pedagogy, code, and AI.
       </p>
@@ -256,7 +256,7 @@ function ProjectCard({ project }: { project: Project }) {
 function Work() {
   return (
     <section id="work" className="mx-auto max-w-6xl px-4 pb-24 sm:px-6">
-      <div className="mb-10 flex flex-col items-start gap-3 sm:flex-row sm:items-end sm:justify-between">
+      <div className="mb-5 flex items-center justify-between gap-3">
         <h2 className="text-sm font-semibold uppercase tracking-[0.18em] text-foreground">
           MY RECENT PROJECTS
         </h2>
