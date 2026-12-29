@@ -18,7 +18,8 @@ const en = {
     design: "design learning",
     code: "write code",
     books: "read books",
-    and: ", and ",
+    comma: ",",
+    and: "and ",
     bees: "keep bees",
   },
   intro:
@@ -38,7 +39,8 @@ const he: typeof en = {
     design: "מעצבת למידה",
     code: "כותבת קוד",
     books: "קוראת ספרים",
-    and: " ו",
+    comma: "",
+    and: "ו",
     bees: "מגדלת דבורים",
   },
   intro:
@@ -88,7 +90,7 @@ export const projects: Project[] = [
     title: sameTitle("Attack on Kraken"),
     subtitle: {
       en: "A 2D interactive sorting-game generator built on a custom CMS (Unity & C#).",
-      he: "מחולל משחקי מיון דו-ממדיים עם מערכת ניהול תוכן שפיתחנו במיוחד (Unity ו-C#).",
+      he: "מחולל משחקי מיון דו-ממדיים עם מערכת ניהול תוכן שפיתחנו במיוחד (Unity ו-C#\u200e).",
     },
     page: "/projects/attack-on-kraken",
     image: img7.url,
@@ -98,7 +100,7 @@ export const projects: Project[] = [
     title: sameTitle("Microlearning: Two-Way Data Binding in Blazor"),
     subtitle: {
       en: "An animated microlearning explainer decoding the @bind attribute.",
-      he: "הסבר מונפש וקצר שמפענח את המאפיין @bind.",
+      he: "הסבר מונפש וקצר שמפענח את המאפיין \u200e@bind.",
     },
     href: "https://lnkd.in/p/dyFkqEBj",
     image: "/blazor-microlearning.svg",

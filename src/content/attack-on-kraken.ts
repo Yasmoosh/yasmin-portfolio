@@ -142,7 +142,7 @@ const he: typeof en = {
     { label: "קהל יעד", value: "תלמידי כיתות ז׳-ט׳ והמורים שלהם" },
     { label: "צוות", value: "פרויקט קורס של שלושה סטודנטים, 2026" },
     { label: "התפקיד שלי", value: "פיתוח כלי העריכה, והשתתפות בקוד ובעיצוב של המשחק" },
-    { label: "כלים", value: "Unity, C#, Blazor, Figma" },
+    { label: "כלים", value: "Unity, C#\u200e, Blazor, Figma" },
   ],
   challenge: {
     title: "האתגר",

@@ -20,7 +20,7 @@ function SkillsMarquee({ skills }: { skills: string[] }) {
                 ["--pill-bg" as string]: `var(--${pillColors[(i % skills.length) % pillColors.length]})`,
               }}
             >
-              <bdi>{skill}</bdi>
+              <bdi dir={/[א-ת]/.test(skill) ? "rtl" : "ltr"}>{skill}</bdi>
             </span>
           ))}
         </div>

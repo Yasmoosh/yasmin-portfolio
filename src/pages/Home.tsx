@@ -25,13 +25,21 @@ function Hero({ lang }: { lang: Lang }) {
         </span>
         <span className="mt-1 block">
           {t.before}
-          <Hobby color="hobby-design">{t.design}</Hobby>
-          {", "}
-          <Hobby color="hobby-code">{t.code}</Hobby>
-          {", "}
-          <Hobby color="hobby-books">{t.books}</Hobby>
-          {t.and}
-          <Hobby color="hobby-bees">{t.bees}</Hobby>.
+          {/* Punctuation and the Hebrew "and" stay on the same line as their word */}
+          <span className="whitespace-nowrap">
+            <Hobby color="hobby-design">{t.design}</Hobby>,
+          </span>{" "}
+          <span className="whitespace-nowrap">
+            <Hobby color="hobby-code">{t.code}</Hobby>,
+          </span>{" "}
+          <span className="whitespace-nowrap">
+            <Hobby color="hobby-books">{t.books}</Hobby>
+            {t.comma}
+          </span>{" "}
+          <span className="whitespace-nowrap">
+            {t.and}
+            <Hobby color="hobby-bees">{t.bees}</Hobby>.
+          </span>
         </span>
       </h1>
     </section>
