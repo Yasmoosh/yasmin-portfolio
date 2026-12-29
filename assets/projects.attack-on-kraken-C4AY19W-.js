@@ -1,0 +1,1 @@
+import{s as e}from"./index-DgWXhwux.js";import{t}from"./AttackOnKraken-DInk-ct8.js";var n=e(),r=()=>(0,n.jsx)(t,{lang:`en`});export{r as component};

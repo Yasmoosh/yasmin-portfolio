@@ -1,0 +1,1 @@
+import{t as e}from"./Home-U1Hp6L2B.js";import{s as t}from"./index-DgWXhwux.js";var n=t(),r=()=>(0,n.jsx)(e,{lang:`en`});export{r as component};

@@ -1,0 +1,1 @@
+import{s as e}from"./index-DgWXhwux.js";import{t}from"./GardenKeepers-BIKGSbXJ.js";var n=e(),r=()=>(0,n.jsx)(t,{lang:`he`});export{r as component};

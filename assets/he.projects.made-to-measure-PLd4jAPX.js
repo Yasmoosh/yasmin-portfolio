@@ -1,1 +1,0 @@
-import{s as e}from"./index-BG5bf5Qx.js";import{t}from"./MadeToMeasure-DHE71OP-.js";var n=e(),r=()=>(0,n.jsx)(t,{lang:`he`});export{r as component};
