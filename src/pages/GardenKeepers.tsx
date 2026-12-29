@@ -83,6 +83,26 @@ export function GardenKeepersPage({ lang }: { lang: Lang }) {
           <bdi lang="he">{t.tryIt.button}</bdi>
           {t.tryIt.after}
         </p>
+        <table className="!my-8 w-full max-w-md border-y border-border text-start">
+          <thead>
+            <tr className="text-sm text-muted-foreground">
+              <th scope="col" className="py-3 pe-4 text-start font-normal">
+                {t.tryIt.station}
+              </th>
+              <th scope="col" className="py-3 text-start font-normal">
+                {t.tryIt.code}
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {t.tryIt.codes.map((s) => (
+              <tr key={s.code} className="border-t border-border">
+                <td className="py-3 pe-4">{s.name}</td>
+                <td className="py-3 font-semibold tabular-nums text-foreground">{s.code}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
         <p>
           <TextLink href={GAME_URL}>{t.open}</TextLink>
         </p>

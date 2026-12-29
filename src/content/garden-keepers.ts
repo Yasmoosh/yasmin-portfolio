@@ -116,9 +116,19 @@ const en = {
   tryIt: {
     title: "Try it from home",
     before:
-      "The game was built for a garden with signs, but you can visit one station from anywhere. Choose a track, tap ",
+      "The game was built for a garden with signs, but you can try the stations from anywhere. Choose a track, tap ",
     button: "“מצאתי תחנה!”",
-    after: " (“Found a station!”) and enter 412. The game is in Hebrew.",
+    after: " (“Found a station!”) and enter a code from the table. The game is in Hebrew.",
+    station: "Station",
+    code: "Code",
+    codes: [
+      { name: "Trees and shade", code: "412" },
+      { name: "Reused wood", code: "738" },
+      { name: "The composter", code: "295" },
+      { name: "Insect detectives", code: "619" },
+      { name: "Pollinators and nectar plants", code: "850" },
+      { name: "Garden tools", code: "924" },
+    ],
   },
 };
 
@@ -227,9 +237,19 @@ const he: typeof en = {
   },
   tryIt: {
     title: "אפשר לנסות גם מהבית",
-    before: "המשחק נבנה לגינה עם שלטים, אבל אפשר להציץ בתחנה אחת מכל מקום. בחרו מסלול, לחצו על ",
+    before: "המשחק נבנה לגינה עם שלטים, אבל אפשר להתנסות בתחנות מכל מקום. בחרו מסלול, לחצו על ",
     button: "״מצאתי תחנה!״",
-    after: " והקלידו 412.",
+    after: " והקלידו קוד מהטבלה.",
+    station: "תחנה",
+    code: "קוד",
+    codes: [
+      { name: "עצים וצל", code: "412" },
+      { name: "שימוש חוזר בעץ", code: "738" },
+      { name: "הקומפוסטר", code: "295" },
+      { name: "בלשי חרקים", code: "619" },
+      { name: "מאביקים וצמחי צוף", code: "850" },
+      { name: "כלי גינה", code: "924" },
+    ],
   },
 };
 
