@@ -54,6 +54,7 @@ function SkillsMarquee() {
             <span
               key={`${s.label}-${i}`}
               className="skill-pill"
+              aria-hidden={i >= skills.length || undefined}
               style={{ ["--pill-bg" as string]: `var(--${s.color})` }}
             >
               {s.label}

@@ -200,5 +200,25 @@
   border: 1px solid hsl(0 0% 10% / 0.08);
 }
 
-
-
+/* Visitors who ask for less motion get every skill once, wrapped and still. */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-wrapper {
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+  .marquee {
+    width: auto;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+  }
+  .marquee-track {
+    animation: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-inline-end: 0;
+  }
+  .skill-pill[aria-hidden="true"] {
+    display: none;
+  }
+}
