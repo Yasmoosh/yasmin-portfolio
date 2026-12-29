@@ -1,1 +1,0 @@
-import{s as e}from"./index-BwVSQ04o.js";import{t}from"./Bees-Ct4QCA2V.js";var n=e(),r=()=>(0,n.jsx)(t,{lang:`en`});export{r as component};
