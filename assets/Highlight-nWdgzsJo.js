@@ -1,1 +1,0 @@
-import{o as e}from"./index-DlmvHy3P.js";var t=e();function n({color:e,children:n}){return(0,t.jsx)(`span`,{className:`relative inline-block px-2`,style:{background:`var(--${e})`,color:`var(--highlight-foreground)`},children:n})}export{n as t};
