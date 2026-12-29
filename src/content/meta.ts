@@ -96,6 +96,26 @@ const pages: Record<PagePath, PageMeta> = {
       },
     },
   },
+  "/projects/made-to-measure": {
+    type: "article",
+    image: sameImage("/made-to-measure/preview.jpg"),
+    text: {
+      en: {
+        title: "Learning Made to Measure - Yasmin Greenholts",
+        description:
+          "How we designed a generator that turns a company's existing compliance courses into short, personal refreshers.",
+        shareDescription:
+          "A generator that turns existing courses into short, personal refreshers. See how feedback turned a shorter course into a tool.",
+      },
+      he: {
+        title: "לומדה במידה - Yasmin Greenholts",
+        description:
+          "איך עיצבנו מחולל שהופך את הלומדות הרגולטוריות הקיימות של חברה לריענון קצר ואישי.",
+        shareDescription:
+          "מחולל שהופך לומדות קיימות לריענון קצר ואישי. כך הפידבק הפך לומדה מקוצרת לכלי.",
+      },
+    },
+  },
   "/projects/packet-bistro": {
     type: "article",
     image: sameImage("/packet-bistro/preview.png"),

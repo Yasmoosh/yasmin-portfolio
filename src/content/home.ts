@@ -67,6 +67,16 @@ const sameTitle = (title: string): Localized<string> => ({ en: title, he: title 
 
 export const projects: Project[] = [
   {
+    title: { en: "Learning Made to Measure", he: "לומדה במידה" },
+    subtitle: {
+      en: "An AI-powered generator that turns existing courses into short, personal refreshers, designed for a real company.",
+      he: "מחולל מבוסס AI שהופך לומדות קיימות לריענון קצר ואישי, בשיתוף חברה אמיתית.",
+    },
+    page: "/projects/made-to-measure",
+    image: "/made-to-measure/card.jpg",
+    tile: "tile-3",
+  },
+  {
     title: sameTitle("Packet Bistro"),
     subtitle: {
       en: "A pixel-art game that teaches the TCP/IP model through a busy restaurant (Canvas & JS).",

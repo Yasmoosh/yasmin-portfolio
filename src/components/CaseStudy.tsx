@@ -1,21 +1,24 @@
 import type { ReactNode } from "react";
 import { ui } from "../content/ui";
-import type { Lang } from "../lib/i18n";
+import { dirOf, type Lang } from "../lib/i18n";
 import { Connect } from "./Connect";
 import { LocalLink } from "./LocalLink";
 
 // Shared building blocks for the in-site project pages.
 
 type Action = { label: string; href: string };
-type Person = { name: string; email: string };
+type Person = { name: string; email?: string };
 
 const yasmin: Person = { name: "Yasmin Greenholts", email: "yasmin295g@gmail.com" };
 export const ori: Person = { name: "Ori Aharoni", email: "oriaharoni585@gmail.com" };
 export const omer: Person = { name: "Omer Barzilay", email: "omerbarzilay1@gmail.com" };
+export const tal: Person = { name: "Tal Matania", email: "talmatania6@gmail.com" };
+export const mika: Person = { name: "Mika Hadani", email: "mika.hadany@gmail.com" };
 
 export function CaseStudyPage({
   lang,
   title,
+  titleLang = "en",
   tile,
   lead,
   actions,
@@ -26,6 +29,7 @@ export function CaseStudyPage({
 }: {
   lang: Lang;
   title: { before?: string; highlight: string };
+  titleLang?: Lang; // project names are in English unless stated otherwise
   tile: string; // color variable name in styles.css
   lead: string;
   actions: Action[];
@@ -48,7 +52,7 @@ export function CaseStudyPage({
 
         <header className="mt-8 max-w-3xl">
           <h1 className="text-4xl font-semibold tracking-tight text-foreground sm:text-6xl">
-            <bdi dir="ltr">
+            <bdi dir={dirOf(titleLang)}>
               {title.before}
               <span className="inline-block px-2" style={{ background: `var(--${tile})` }}>
                 {title.highlight}
@@ -56,7 +60,7 @@ export function CaseStudyPage({
             </bdi>
           </h1>
           <p className="mt-6 text-lg leading-relaxed text-foreground/80 sm:text-xl">{lead}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-8 flex flex-wrap gap-3 empty:hidden">
             {actions.map((action, i) => (
               <a
                 key={action.href}
@@ -93,14 +97,16 @@ export function CaseStudyPage({
         <Section title={ui[lang].caseStudy.creators}>
           <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {[yasmin, ...partners].map((p) => (
-              <li key={p.email} className="min-w-0">
+              <li key={p.name} className="min-w-0">
                 <span className="block font-semibold text-foreground">{p.name}</span>
-                <a
-                  href={`mailto:${p.email}`}
-                  className="mt-1 block break-words text-sm underline underline-offset-4 hover:text-foreground"
-                >
-                  {p.email}
-                </a>
+                {p.email && (
+                  <a
+                    href={`mailto:${p.email}`}
+                    className="mt-1 block break-words text-sm underline underline-offset-4 hover:text-foreground"
+                  >
+                    {p.email}
+                  </a>
+                )}
               </li>
             ))}
           </ul>

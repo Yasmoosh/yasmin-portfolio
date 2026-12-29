@@ -19,9 +19,11 @@ import { Route as HeBeesRouteImport } from './routes/he.bees'
 import { Route as HeBooksRouteImport } from './routes/he.books'
 import { Route as ProjectsAttackOnKrakenRouteImport } from './routes/projects.attack-on-kraken'
 import { Route as ProjectsBlipRouteImport } from './routes/projects.blip'
+import { Route as ProjectsMadeToMeasureRouteImport } from './routes/projects.made-to-measure'
 import { Route as ProjectsPacketBistroRouteImport } from './routes/projects.packet-bistro'
 import { Route as HeProjectsAttackOnKrakenRouteImport } from './routes/he.projects.attack-on-kraken'
 import { Route as HeProjectsBlipRouteImport } from './routes/he.projects.blip'
+import { Route as HeProjectsMadeToMeasureRouteImport } from './routes/he.projects.made-to-measure'
 import { Route as HeProjectsPacketBistroRouteImport } from './routes/he.projects.packet-bistro'
 
 const IndexRoute = IndexRouteImport.update({
@@ -74,6 +76,11 @@ const ProjectsBlipRoute = ProjectsBlipRouteImport.update({
   path: '/projects/blip',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProjectsMadeToMeasureRoute = ProjectsMadeToMeasureRouteImport.update({
+  id: '/projects/made-to-measure',
+  path: '/projects/made-to-measure',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProjectsPacketBistroRoute = ProjectsPacketBistroRouteImport.update({
   id: '/projects/packet-bistro',
   path: '/projects/packet-bistro',
@@ -88,6 +95,11 @@ const HeProjectsAttackOnKrakenRoute =
 const HeProjectsBlipRoute = HeProjectsBlipRouteImport.update({
   id: '/he/projects/blip',
   path: '/he/projects/blip',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HeProjectsMadeToMeasureRoute = HeProjectsMadeToMeasureRouteImport.update({
+  id: '/he/projects/made-to-measure',
+  path: '/he/projects/made-to-measure',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HeProjectsPacketBistroRoute = HeProjectsPacketBistroRouteImport.update({
@@ -106,10 +118,12 @@ export interface FileRoutesByFullPath {
   '/he/books': typeof HeBooksRoute
   '/projects/attack-on-kraken': typeof ProjectsAttackOnKrakenRoute
   '/projects/blip': typeof ProjectsBlipRoute
+  '/projects/made-to-measure': typeof ProjectsMadeToMeasureRoute
   '/projects/packet-bistro': typeof ProjectsPacketBistroRoute
   '/he/': typeof HeIndexRoute
   '/he/projects/attack-on-kraken': typeof HeProjectsAttackOnKrakenRoute
   '/he/projects/blip': typeof HeProjectsBlipRoute
+  '/he/projects/made-to-measure': typeof HeProjectsMadeToMeasureRoute
   '/he/projects/packet-bistro': typeof HeProjectsPacketBistroRoute
 }
 export interface FileRoutesByTo {
@@ -122,10 +136,12 @@ export interface FileRoutesByTo {
   '/he/books': typeof HeBooksRoute
   '/projects/attack-on-kraken': typeof ProjectsAttackOnKrakenRoute
   '/projects/blip': typeof ProjectsBlipRoute
+  '/projects/made-to-measure': typeof ProjectsMadeToMeasureRoute
   '/projects/packet-bistro': typeof ProjectsPacketBistroRoute
   '/he': typeof HeIndexRoute
   '/he/projects/attack-on-kraken': typeof HeProjectsAttackOnKrakenRoute
   '/he/projects/blip': typeof HeProjectsBlipRoute
+  '/he/projects/made-to-measure': typeof HeProjectsMadeToMeasureRoute
   '/he/projects/packet-bistro': typeof HeProjectsPacketBistroRoute
 }
 export interface FileRoutesById {
@@ -139,10 +155,12 @@ export interface FileRoutesById {
   '/he/books': typeof HeBooksRoute
   '/projects/attack-on-kraken': typeof ProjectsAttackOnKrakenRoute
   '/projects/blip': typeof ProjectsBlipRoute
+  '/projects/made-to-measure': typeof ProjectsMadeToMeasureRoute
   '/projects/packet-bistro': typeof ProjectsPacketBistroRoute
   '/he/': typeof HeIndexRoute
   '/he/projects/attack-on-kraken': typeof HeProjectsAttackOnKrakenRoute
   '/he/projects/blip': typeof HeProjectsBlipRoute
+  '/he/projects/made-to-measure': typeof HeProjectsMadeToMeasureRoute
   '/he/projects/packet-bistro': typeof HeProjectsPacketBistroRoute
 }
 export interface FileRouteTypes {
@@ -157,10 +175,12 @@ export interface FileRouteTypes {
     | '/he/books'
     | '/projects/attack-on-kraken'
     | '/projects/blip'
+    | '/projects/made-to-measure'
     | '/projects/packet-bistro'
     | '/he/'
     | '/he/projects/attack-on-kraken'
     | '/he/projects/blip'
+    | '/he/projects/made-to-measure'
     | '/he/projects/packet-bistro'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -173,10 +193,12 @@ export interface FileRouteTypes {
     | '/he/books'
     | '/projects/attack-on-kraken'
     | '/projects/blip'
+    | '/projects/made-to-measure'
     | '/projects/packet-bistro'
     | '/he'
     | '/he/projects/attack-on-kraken'
     | '/he/projects/blip'
+    | '/he/projects/made-to-measure'
     | '/he/projects/packet-bistro'
   id:
     | '__root__'
@@ -189,10 +211,12 @@ export interface FileRouteTypes {
     | '/he/books'
     | '/projects/attack-on-kraken'
     | '/projects/blip'
+    | '/projects/made-to-measure'
     | '/projects/packet-bistro'
     | '/he/'
     | '/he/projects/attack-on-kraken'
     | '/he/projects/blip'
+    | '/he/projects/made-to-measure'
     | '/he/projects/packet-bistro'
   fileRoutesById: FileRoutesById
 }
@@ -206,10 +230,12 @@ export interface RootRouteChildren {
   HeBooksRoute: typeof HeBooksRoute
   ProjectsAttackOnKrakenRoute: typeof ProjectsAttackOnKrakenRoute
   ProjectsBlipRoute: typeof ProjectsBlipRoute
+  ProjectsMadeToMeasureRoute: typeof ProjectsMadeToMeasureRoute
   ProjectsPacketBistroRoute: typeof ProjectsPacketBistroRoute
   HeIndexRoute: typeof HeIndexRoute
   HeProjectsAttackOnKrakenRoute: typeof HeProjectsAttackOnKrakenRoute
   HeProjectsBlipRoute: typeof HeProjectsBlipRoute
+  HeProjectsMadeToMeasureRoute: typeof HeProjectsMadeToMeasureRoute
   HeProjectsPacketBistroRoute: typeof HeProjectsPacketBistroRoute
 }
 
@@ -285,6 +311,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjectsBlipRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/projects/made-to-measure': {
+      id: '/projects/made-to-measure'
+      path: '/projects/made-to-measure'
+      fullPath: '/projects/made-to-measure'
+      preLoaderRoute: typeof ProjectsMadeToMeasureRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/projects/packet-bistro': {
       id: '/projects/packet-bistro'
       path: '/projects/packet-bistro'
@@ -304,6 +337,13 @@ declare module '@tanstack/react-router' {
       path: '/he/projects/blip'
       fullPath: '/he/projects/blip'
       preLoaderRoute: typeof HeProjectsBlipRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/he/projects/made-to-measure': {
+      id: '/he/projects/made-to-measure'
+      path: '/he/projects/made-to-measure'
+      fullPath: '/he/projects/made-to-measure'
+      preLoaderRoute: typeof HeProjectsMadeToMeasureRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/he/projects/packet-bistro': {
@@ -326,10 +366,12 @@ const rootRouteChildren: RootRouteChildren = {
   HeBooksRoute: HeBooksRoute,
   ProjectsAttackOnKrakenRoute: ProjectsAttackOnKrakenRoute,
   ProjectsBlipRoute: ProjectsBlipRoute,
+  ProjectsMadeToMeasureRoute: ProjectsMadeToMeasureRoute,
   ProjectsPacketBistroRoute: ProjectsPacketBistroRoute,
   HeIndexRoute: HeIndexRoute,
   HeProjectsAttackOnKrakenRoute: HeProjectsAttackOnKrakenRoute,
   HeProjectsBlipRoute: HeProjectsBlipRoute,
+  HeProjectsMadeToMeasureRoute: HeProjectsMadeToMeasureRoute,
   HeProjectsPacketBistroRoute: HeProjectsPacketBistroRoute,
 }
 export const routeTree = rootRouteImport
