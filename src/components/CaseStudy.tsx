@@ -94,23 +94,25 @@ export function CaseStudyPage({
 
         {children}
 
-        <Section title={ui[lang].caseStudy.creators}>
-          <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {[yasmin, ...partners].map((p) => (
-              <li key={p.name} className="min-w-0">
-                <span className="block font-semibold text-foreground">{p.name}</span>
-                {p.email && (
-                  <a
-                    href={`mailto:${p.email}`}
-                    className="mt-1 block break-words text-sm underline underline-offset-4 hover:text-foreground"
-                  >
-                    {p.email}
-                  </a>
-                )}
-              </li>
-            ))}
-          </ul>
-        </Section>
+        {partners.length > 0 && (
+          <Section title={ui[lang].caseStudy.creators}>
+            <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {[yasmin, ...partners].map((p) => (
+                <li key={p.name} className="min-w-0">
+                  <span className="block font-semibold text-foreground">{p.name}</span>
+                  {p.email && (
+                    <a
+                      href={`mailto:${p.email}`}
+                      className="mt-1 block break-words text-sm underline underline-offset-4 hover:text-foreground"
+                    >
+                      {p.email}
+                    </a>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </Section>
+        )}
       </main>
       <Connect lang={lang} />
     </>

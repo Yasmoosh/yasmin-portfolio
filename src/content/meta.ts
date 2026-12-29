@@ -96,6 +96,25 @@ const pages: Record<PagePath, PageMeta> = {
       },
     },
   },
+  "/projects/garden-keepers": {
+    type: "article",
+    image: sameImage("/garden-keepers/preview.jpg"),
+    text: {
+      en: {
+        title: "Garden Keepers - Yasmin Greenholts",
+        description:
+          "How I designed an outdoor scavenger hunt that helps children ages 6–12 explore a community garden.",
+        shareDescription:
+          "An outdoor scavenger hunt for community gardens: scan QR codes, observe the garden and repair a broken key.",
+      },
+      he: {
+        title: "שומרי הגינה - Yasmin Greenholts",
+        description: "איך עיצבתי משחק שטח שעוזר לילדים בגילי 6–12 לחקור גינה קהילתית.",
+        shareDescription:
+          "משחק שטח לגינות קהילתיות: סורקים קודי QR, מתבוננים בגינה ומשלימים מפתח שבור.",
+      },
+    },
+  },
   "/projects/made-to-measure": {
     type: "article",
     image: sameImage("/made-to-measure/preview.jpg"),

@@ -10,6 +10,7 @@ export type PagePath =
   | "/books"
   | "/bees"
   | "/projects/made-to-measure"
+  | "/projects/garden-keepers"
   | "/projects/packet-bistro"
   | "/projects/blip"
   | "/projects/attack-on-kraken";

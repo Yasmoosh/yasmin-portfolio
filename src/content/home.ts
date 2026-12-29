@@ -77,6 +77,16 @@ export const projects: Project[] = [
     tile: "tile-3",
   },
   {
+    title: { en: "Garden Keepers", he: "שומרי הגינה" },
+    subtitle: {
+      en: "An outdoor scavenger hunt for community gardens, ages 6–12: scan QR codes, observe the garden and repair a broken key.",
+      he: "משחק שטח לגינות קהילתיות, לילדים בגילי 6–12: סורקים קודי QR, מתבוננים בגינה ומשלימים מפתח שבור.",
+    },
+    page: "/projects/garden-keepers",
+    image: "/garden-keepers/card.webp",
+    tile: "tile-5",
+  },
+  {
     title: sameTitle("Packet Bistro"),
     subtitle: {
       en: "A pixel-art game that teaches the TCP/IP model through a busy restaurant (Canvas & JS).",
