@@ -100,7 +100,7 @@ const projects: Project[] = [
   {
     title: "Short Film: Following Wild Bees",
     subtitle: "Script, production and editing of a short film on wild bees' ecological role.",
-    href: "https://drive.google.com/file/d/1x5ubdMJARr1YeZygw4oZOpMf6lYUS7c_/view",
+    href: "https://www.youtube.com/watch?v=cVAxVDtsCn4",
     image: img8.url,
     tile: "bg-tile-7",
   },
