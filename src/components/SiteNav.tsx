@@ -41,10 +41,10 @@ export function SiteNav() {
   ];
 
   return (
-    <header className="w-full bg-background">
+    <header className="sticky top-0 z-40 w-full bg-background">
       <nav
         aria-label={t.label}
-        className="relative mx-auto flex max-w-[1400px] items-center justify-between gap-3 px-4 py-4 sm:gap-4 sm:px-6 sm:py-6 lg:px-10"
+        className="relative mx-auto flex max-w-[1400px] items-center justify-between gap-3 px-4 py-3 sm:gap-4 sm:px-6 sm:py-4 lg:px-10"
       >
         <LocalLink
           to="/"

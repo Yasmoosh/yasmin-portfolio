@@ -79,7 +79,7 @@ const en: AboutContent = {
         {
           year: "2020–2023",
           title: "Naval Intelligence Analyst",
-          org: "Israeli Navy · Sergeant",
+          org: "Israeli Navy · Staff Sergeant",
           bullets: [
             "Instructional design & development: broke down complex content, wrote lesson plans, and built large-scale simulation exercises for a reserve force of 100+ personnel.",
             "Command & training management: directly commanded an advanced intelligence course and ran professional training programs for operators before operational activity.",

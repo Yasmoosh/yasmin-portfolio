@@ -23,7 +23,7 @@ const en = {
     bees: "keep bees",
   },
   intro:
-    "I'm a Learning Technologies student based in Israel. I create learning games, digital courses, and interactive tools, combining pedagogy, code, and AI.",
+    "I'm a final-year Learning Technologies student based in Israel. I create learning games, digital courses, and interactive tools, combining pedagogy, code, and AI.",
   projectsTitle: "My recent projects",
   years: "2024 – 2026",
   caseStudy: "Case study",
@@ -175,8 +175,8 @@ export const projects: Project[] = [
       he: "סרטון לימודי – 5 דרכים לשלב בינה מלאכותית בכיתה",
     },
     subtitle: {
-      en: "A visual, methodology-focused guide for educators (Canva).",
-      he: "מדריך חזותי למורים שמתמקד בשיטות לשילוב AI בכיתה (Canva).",
+      en: "A video for teachers about ways to integrate AI in the classroom (Canva).",
+      he: "סרטון למורים שמתמקד בשיטות לשילוב AI בכיתה (Canva).",
     },
     href: "https://canva.link/rtzpruqz8jtp9ys",
     image: img4.url,

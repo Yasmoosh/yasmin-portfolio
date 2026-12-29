@@ -27,18 +27,21 @@ function Hero({ lang }: { lang: Lang }) {
           {t.before}
           {/* Punctuation and the Hebrew "and" stay on the same line as their word */}
           <span className="whitespace-nowrap">
-            <Hobby color="hobby-design">{t.design}</Hobby>,
+            <Hobby color="hobby-design">{t.design}</Hobby>
+            <span className="ms-[0.07em]">,</span>
           </span>{" "}
           <span className="whitespace-nowrap">
-            <Hobby color="hobby-code">{t.code}</Hobby>,
+            <Hobby color="hobby-code">{t.code}</Hobby>
+            <span className="ms-[0.07em]">,</span>
           </span>{" "}
           <span className="whitespace-nowrap">
             <Hobby color="hobby-books">{t.books}</Hobby>
-            {t.comma}
+            {t.comma && <span className="ms-[0.07em]">{t.comma}</span>}
           </span>{" "}
           <span className="whitespace-nowrap">
-            {t.and}
-            <Hobby color="hobby-bees">{t.bees}</Hobby>.
+            <span className="me-[0.04em]">{t.and}</span>
+            <Hobby color="hobby-bees">{t.bees}</Hobby>
+            <span className="ms-[0.07em]">.</span>
           </span>
         </span>
       </h1>
