@@ -1,0 +1,1 @@
+import{s as e}from"./index-BwVSQ04o.js";import{t}from"./Blip-D7xzlft9.js";var n=e(),r=()=>(0,n.jsx)(t,{lang:`he`});export{r as component};
