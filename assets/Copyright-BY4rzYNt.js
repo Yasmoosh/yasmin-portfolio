@@ -1,0 +1,1 @@
+import{c as e,o as t,s as n}from"./index-DlmvHy3P.js";var r=e(n(),1),i=t();function a(){let[e,t]=(0,r.useState)(2026);return(0,r.useEffect)(()=>t(new Date().getFullYear()),[]),(0,i.jsxs)(`span`,{dir:`ltr`,children:[`© `,e,` Yasmin Greenholts`]})}export{a as t};

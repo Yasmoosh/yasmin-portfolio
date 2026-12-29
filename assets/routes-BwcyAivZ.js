@@ -1,0 +1,1 @@
+import{t as e}from"./Home-BaApIUhd.js";import{o as t}from"./index-DlmvHy3P.js";var n=t(),r=()=>(0,n.jsx)(e,{lang:`en`});export{r as component};
