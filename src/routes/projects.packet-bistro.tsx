@@ -187,7 +187,7 @@ function PacketBistroPage() {
             {layers.map((l) => (
               <li
                 key={l.name}
-                className="grid grid-cols-1 gap-1 rounded-xl bg-black/[0.035] p-4 sm:grid-cols-[130px_190px_minmax(0,1fr)] sm:items-center sm:gap-4"
+                className="grid grid-cols-1 gap-1 rounded-xl bg-foreground/[0.04] p-4 sm:grid-cols-[130px_190px_minmax(0,1fr)] sm:items-center sm:gap-4"
               >
                 <span className="flex items-center gap-2.5 font-semibold text-foreground">
                   <span

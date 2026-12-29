@@ -80,6 +80,8 @@
 
   /* Yellow marker highlight for name (glorialo-style) */
   --marker-yellow: #fff59d;
+  /* Text on the marker and hobby highlights, in both themes */
+  --highlight-foreground: oklch(0.15 0 0);
 
   /* Hero hobby hover colors - bold/vibrant */
   --hobby-design: #c9b9f2;
@@ -87,23 +89,59 @@
   --hobby-books: #b2e5c8;
   --hobby-bees: #e9cd6d;
 
-
   /* Project tiles */
-  --tile-1: oklch(0.82 0.13 30);   /* coral */
-  --tile-2: oklch(0.85 0.11 90);   /* mustard */
-  --tile-3: oklch(0.78 0.11 200);  /* teal */
-  --tile-4: oklch(0.75 0.15 340);  /* pink */
-  --tile-5: oklch(0.82 0.1 145);   /* sage */
-  --tile-6: oklch(0.78 0.12 60);   /* peach */
-  --tile-7: oklch(0.72 0.13 260);  /* lavender */
-  --tile-8: oklch(0.88 0.08 110);  /* pale lime */
-  --tile-9: oklch(0.8 0.12 20);    /* terracotta */
-  --tile-10: oklch(0.78 0.1 175);  /* aqua */
+  --tile-1: oklch(0.82 0.13 30); /* coral */
+  --tile-2: oklch(0.85 0.11 90); /* mustard */
+  --tile-3: oklch(0.78 0.11 200); /* teal */
+  --tile-4: oklch(0.75 0.15 340); /* pink */
+  --tile-5: oklch(0.82 0.1 145); /* sage */
+  --tile-6: oklch(0.78 0.12 60); /* peach */
+  --tile-7: oklch(0.72 0.13 260); /* lavender */
+  --tile-8: oklch(0.88 0.08 110); /* pale lime */
+  --tile-9: oklch(0.8 0.12 20); /* terracotta */
+  --tile-10: oklch(0.78 0.1 175); /* aqua */
 }
 
 .dark {
-  --background: oklch(0.18 0.02 60);
-  --foreground: oklch(0.98 0.01 90);
+  color-scheme: dark;
+  --background: oklch(0.18 0.012 280);
+  --foreground: oklch(0.96 0.005 280);
+  --card: oklch(0.22 0.014 280);
+  --card-foreground: oklch(0.96 0.005 280);
+  --popover: oklch(0.22 0.014 280);
+  --popover-foreground: oklch(0.96 0.005 280);
+  --primary: oklch(0.96 0.005 280);
+  --primary-foreground: oklch(0.18 0.012 280);
+  --secondary: oklch(0.27 0.014 280);
+  --secondary-foreground: oklch(0.96 0.005 280);
+  --muted: oklch(0.27 0.014 280);
+  --muted-foreground: oklch(0.74 0.01 280);
+  --accent: oklch(0.27 0.014 280);
+  --accent-foreground: oklch(0.96 0.005 280);
+  --destructive: oklch(0.7 0.19 22);
+  --destructive-foreground: oklch(0.18 0.012 280);
+  --border: oklch(0.34 0.014 280);
+  --input: oklch(0.34 0.014 280);
+  --ring: oklch(0.7 0.01 280);
+
+  /* Highlights stay light and carry dark text, a notch softer than by day */
+  --marker-yellow: #e6d978;
+  --hobby-design: #b3a3df;
+  --hobby-code: #92bfe6;
+  --hobby-books: #98ccaf;
+  --hobby-bees: #d3b95e;
+
+  /* Tiles turn deep and carry light text */
+  --tile-1: oklch(0.42 0.09 30);
+  --tile-2: oklch(0.42 0.07 85);
+  --tile-3: oklch(0.41 0.07 210);
+  --tile-4: oklch(0.42 0.1 345);
+  --tile-5: oklch(0.41 0.07 150);
+  --tile-6: oklch(0.43 0.08 55);
+  --tile-7: oklch(0.41 0.1 270);
+  --tile-8: oklch(0.42 0.06 115);
+  --tile-9: oklch(0.42 0.09 18);
+  --tile-10: oklch(0.41 0.06 178);
 }
 
 @layer base {
@@ -123,17 +161,19 @@
 }
 
 /* Outlined hobby text - stroke sits OUTSIDE the letter shape.
-   Trick: color matches the page background (white) and paint-order draws
+   Trick: color matches the page background and paint-order draws
    the stroke first, then the fill on top - so only the outer half of the
    stroke remains visible, giving a clean outside-only outline. */
 .hobby {
   position: relative;
   display: inline-block;
   isolation: isolate;
-  color: #ffffff;
-  -webkit-text-stroke: 1.5px hsl(0 0% 10%);
+  color: var(--background);
+  -webkit-text-stroke: 1.5px var(--foreground);
   paint-order: stroke fill;
-  transition: color 0.2s ease, -webkit-text-stroke-color 0.2s ease;
+  transition:
+    color 0.2s ease,
+    -webkit-text-stroke-color 0.2s ease;
 }
 .hobby::before {
   content: "";
@@ -146,7 +186,7 @@
   transition: opacity 0.2s ease;
 }
 .hobby:hover {
-  color: hsl(0 0% 8%);
+  color: var(--highlight-foreground);
   -webkit-text-stroke-color: transparent;
 }
 .hobby:hover::before {
@@ -157,20 +197,8 @@
 .marquee-wrapper {
   width: 100%;
   overflow: hidden;
-  mask-image: linear-gradient(
-    to right,
-    transparent 0,
-    #000 6%,
-    #000 94%,
-    transparent 100%
-  );
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent 0,
-    #000 6%,
-    #000 94%,
-    transparent 100%
-  );
+  mask-image: linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%);
 }
 .marquee {
   display: flex;
@@ -186,8 +214,12 @@
   animation-play-state: paused;
 }
 @keyframes marquee-scroll {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
 }
 .skill-pill {
   display: inline-flex;
@@ -197,7 +229,7 @@
   border-radius: 9999px;
   font-size: 0.95rem;
   font-weight: 500;
-  color: hsl(0 0% 10%);
+  color: var(--highlight-foreground);
   background: var(--pill-bg, var(--muted));
   border: 1px solid hsl(0 0% 10% / 0.08);
 }

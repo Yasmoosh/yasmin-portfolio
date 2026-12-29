@@ -152,6 +152,7 @@ function Hero() {
             className="relative inline-block px-2"
             style={{
               background: "var(--marker-yellow)",
+              color: "var(--highlight-foreground)",
               boxDecorationBreak: "clone",
               WebkitBoxDecorationBreak: "clone",
             }}

@@ -128,7 +128,7 @@ function BookCard({ book, i }: { book: Book; i: number }) {
         className="group mx-auto transition-transform duration-300 hover:-translate-y-1"
         style={{ maxWidth: `${w}px` }}
       >
-        <div className="overflow-hidden rounded-md bg-black/5 shadow-[0_10px_30px_-12px_rgba(0,0,0,0.35)]">
+        <div className="overflow-hidden rounded-md bg-foreground/5 shadow-[0_10px_30px_-12px_rgba(0,0,0,0.35)]">
           <img
             src={book.image}
             alt={`Cover of ${book.title}`}
@@ -158,6 +158,7 @@ function BooksPage() {
               className="relative inline-block px-2"
               style={{
                 background: "var(--hobby-books)",
+                color: "var(--highlight-foreground)",
                 boxDecorationBreak: "clone",
                 WebkitBoxDecorationBreak: "clone",
               }}
