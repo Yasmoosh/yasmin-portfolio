@@ -1,29 +1,22 @@
-# Welcome to your Lovable project
+# Yasmin Greenholts – portfolio
 
-This project was built with [Lovable](https://lovable.dev).
+Source of [yasmin.greenholts.com](https://yasmin.greenholts.com): projects, case studies, an About page, and a bit about books and bees.
 
-## Build with Lovable
+Built with React, TypeScript, TanStack Start (prerendered to static files) and Tailwind CSS.
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+## Run it locally
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Requires Node.js 22.
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+npm install
+npm run dev      # local development server
+npm run build    # static site in dist/
+npm run lint     # code style
 ```
 
-## Built with
+## Deployment
 
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+Push to `main`. A GitHub Action (`.github/workflows/deploy-pages.yml`) builds the site and publishes `dist/` to the `gh-pages` branch, which GitHub Pages serves.
+
+Don't edit `gh-pages` by hand: every deployment replaces its contents.
