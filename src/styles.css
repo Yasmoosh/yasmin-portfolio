@@ -3,6 +3,8 @@
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
+/* Compact project list, set on <html> by src/lib/preferences.ts */
+@custom-variant list (&:is([data-view="list"] *));
 
 @theme inline {
   --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
