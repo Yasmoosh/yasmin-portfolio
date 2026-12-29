@@ -52,7 +52,7 @@ function Hero({ lang }: { lang: Lang }) {
 function Intro({ lang }: { lang: Lang }) {
   return (
     <section id="about" className="mx-auto max-w-6xl px-4 pb-8 text-start sm:px-6 sm:pb-9">
-      <p className="max-w-3xl text-base leading-relaxed text-foreground/80 sm:text-lg">
+      <p className="max-w-3xl text-base leading-relaxed text-foreground/80 sm:text-lg rtl:lg:max-w-none rtl:lg:max-xl:text-base">
         {home[lang].intro}
       </p>
     </section>
