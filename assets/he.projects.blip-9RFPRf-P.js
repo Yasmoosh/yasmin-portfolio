@@ -1,1 +1,0 @@
-import{o as e}from"./index-DMuVckIq.js";import{t}from"./Blip-Drd1s_ke.js";var n=e(),r=()=>(0,n.jsx)(t,{lang:`he`});export{r as component};

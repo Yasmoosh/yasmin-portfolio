@@ -1,1 +1,0 @@
-import{o as e}from"./index-DMuVckIq.js";import{t}from"./AttackOnKraken-DDicAJ9u.js";var n=e(),r=()=>(0,n.jsx)(t,{lang:`en`});export{r as component};
