@@ -12,9 +12,8 @@ import {
 import { madeToMeasure } from "../content/made-to-measure";
 import type { Lang } from "../lib/i18n";
 
-// Set this to the generator's address to show the links to it.
-const TOOL_URL: string | null = null;
-const img = (name: string) => `/made-to-measure/${name}.jpg`;
+const TOOL_URL = "https://voluble-daffodil-096e9b.netlify.app/";
+const img = (name: string) => `/made-to-measure/${name}.webp`;
 
 export function MadeToMeasurePage({ lang }: { lang: Lang }) {
   const t = madeToMeasure[lang];
@@ -25,7 +24,7 @@ export function MadeToMeasurePage({ lang }: { lang: Lang }) {
       titleLang={lang}
       tile="tile-3"
       lead={t.lead}
-      actions={TOOL_URL ? [{ label: t.open, href: TOOL_URL }] : []}
+      actions={[{ label: t.open, href: TOOL_URL }]}
       hero={{ src: img("mapping"), alt: t.heroAlt }}
       facts={t.facts}
       partners={[ori, omer, tal, mika]}
@@ -110,11 +109,9 @@ export function MadeToMeasurePage({ lang }: { lang: Lang }) {
       <Section title={t.learned.title}>
         <p>{t.learned.p[0]}</p>
         <p>{t.learned.p[1]}</p>
-        {TOOL_URL && (
-          <p>
-            <TextLink href={TOOL_URL}>{t.learned.link}</TextLink>
-          </p>
-        )}
+        <p>
+          <TextLink href={TOOL_URL}>{t.learned.link}</TextLink>
+        </p>
       </Section>
     </CaseStudyPage>
   );

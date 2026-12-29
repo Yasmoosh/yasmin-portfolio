@@ -73,7 +73,7 @@ export const projects: Project[] = [
       he: "מחולל מבוסס AI שהופך לומדות קיימות לריענון קצר ואישי, בשיתוף חברה אמיתית.",
     },
     page: "/projects/made-to-measure",
-    image: "/made-to-measure/card.jpg",
+    image: "/made-to-measure/card.webp",
     tile: "tile-3",
   },
   {
