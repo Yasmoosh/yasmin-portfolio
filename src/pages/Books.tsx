@@ -40,7 +40,7 @@ function Stars({ rating, label }: { rating: number; label: string }) {
 
 function BookCard({ book, i, lang }: { book: Book; i: number; lang: Lang }) {
   const t = booksPage[lang];
-  const { title, author } = (lang === "he" && book.he) || book;
+  const { title, author } = book;
   const top = offsets[i % offsets.length];
   const w = widths[i % widths.length];
   return (

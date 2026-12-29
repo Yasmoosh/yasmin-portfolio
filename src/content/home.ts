@@ -44,7 +44,7 @@ const he: typeof en = {
     bees: "מגדלת דבורים",
   },
   intro:
-    "אני סטודנטית לטכנולוגיות למידה. אני יוצרת משחקי למידה, קורסים דיגיטליים וכלים אינטראקטיביים שמשלבים פדגוגיה, קוד ו-AI.",
+    "אני סטודנטית לטכנולוגיות למידה בשנה אחרונה. אני יוצרת משחקי למידה, קורסים דיגיטליים וכלים אינטראקטיביים שמשלבים פדגוגיה, קוד ו-AI.",
   projectsTitle: "הפרויקטים האחרונים שלי",
   years: "2024-2026",
   caseStudy: "מאחורי הפרויקט",
@@ -77,7 +77,7 @@ export const projects: Project[] = [
     tile: "tile-7",
   },
   {
-    title: sameTitle("Flipped Classroom - Digital Course"),
+    title: { en: "Flipped Classroom - Digital Course", he: "כיתה הפוכה - קורס דיגיטלי" },
     subtitle: {
       en: "Landing page and asynchronous Moodle course for high-school humanities teachers.",
       he: "דף נחיתה וקורס א-סינכרוני ב-Moodle על כיתה הפוכה, למורים למקצועות רוח בתיכון.",
@@ -97,7 +97,10 @@ export const projects: Project[] = [
     tile: "tile-1",
   },
   {
-    title: sameTitle("Microlearning: Two-Way Data Binding in Blazor"),
+    title: {
+      en: "Microlearning: Two-Way Data Binding in Blazor",
+      he: "מיקרו למידה: Two-Way Data Binding in Blazor",
+    },
     subtitle: {
       en: "An animated microlearning explainer decoding the @bind attribute.",
       he: "הסבר מונפש וקצר שמפענח את המאפיין \u200e@bind.",
@@ -127,7 +130,7 @@ export const projects: Project[] = [
     tile: "tile-4",
   },
   {
-    title: sameTitle("Flipped Classroom Lab"),
+    title: { en: "Flipped Classroom Lab", he: "מעבדת הכיתה ההפוכה" },
     subtitle: {
       en: "An interactive digital environment for teacher training (Lovable & HTML/CSS).",
       he: "סביבה דיגיטלית אינטראקטיבית להכשרת מורים (Lovable ו-HTML/CSS).",
@@ -137,7 +140,7 @@ export const projects: Project[] = [
     tile: "tile-3",
   },
   {
-    title: sameTitle("Community Garden Safety"),
+    title: { en: "Community Garden Safety", he: "לומדת בטיחות לגינות קהילתיות" },
     subtitle: {
       en: "A gamified learning module for children ages 6–12, built in Storyline.",
       he: "לומדה משחקית על בטיחות בגינה הקהילתית לילדים בגילי 6-12, שנבנתה ב-Storyline.",
@@ -147,7 +150,7 @@ export const projects: Project[] = [
     tile: "tile-5",
   },
   {
-    title: sameTitle("Short Film: Following Wild Bees"),
+    title: { en: "Short Film: Following Wild Bees", he: "סרט קצר – עוקץ הדבורה" },
     subtitle: {
       en: "Script, production and editing of a short film on wild bees' ecological role.",
       he: "תסריט, הפקה ועריכה של סרט קצר על התפקיד האקולוגי של דבורי הבר.",
@@ -157,7 +160,7 @@ export const projects: Project[] = [
     tile: "tile-7",
   },
   {
-    title: sameTitle("Cats & Dogs Adoption Site"),
+    title: { en: "Cats & Dogs Adoption Site", he: "אתר לעמותת אימוץ כלבים וחתולים" },
     subtitle: {
       en: "Interactive front-end and dynamic UI for a social-impact initiative (HTML, CSS & JS).",
       he: "אתר אינטראקטיבי עם ממשק דינמי למען אימוץ כלבים וחתולים (HTML, CSS ו-JS).",
@@ -167,7 +170,10 @@ export const projects: Project[] = [
     tile: "tile-9",
   },
   {
-    title: sameTitle("5 Ways to Integrate AI in the Classroom"),
+    title: {
+      en: "5 Ways to Integrate AI in the Classroom",
+      he: "סרטון לימודי – 5 דרכים לשלב בינה מלאכותית בכיתה",
+    },
     subtitle: {
       en: "A visual, methodology-focused guide for educators (Canva).",
       he: "מדריך חזותי למורים שמתמקד בשיטות לשילוב AI בכיתה (Canva).",

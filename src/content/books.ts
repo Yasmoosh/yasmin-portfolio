@@ -24,7 +24,6 @@ import b20 from "../assets/books/image20.png.asset.json";
 export type Book = {
   title: string;
   author: string;
-  he?: { title: string; author: string }; // published Hebrew edition, when verified
   rating: number;
   image: string;
 };
@@ -34,7 +33,6 @@ export const books: Book[] = [
   {
     title: "The Alloy of Law",
     author: "Brandon Sanderson",
-    he: { title: "חוק ומסג", author: "ברנדון סנדרסון" },
     rating: 4,
     image: b10.url,
   },
@@ -42,7 +40,6 @@ export const books: Book[] = [
   {
     title: "Project Hail Mary",
     author: "Andy Weir",
-    he: { title: "פרויקט הייל מרי", author: "אנדי וייר" },
     rating: 4.75,
     image: b8.url,
   },
@@ -50,14 +47,12 @@ export const books: Book[] = [
   {
     title: "The Well of Ascension",
     author: "Brandon Sanderson",
-    he: { title: "באר האלוהות", author: "ברנדון סנדרסון" },
     rating: 5,
     image: b13.url,
   },
   {
     title: "The Final Empire",
     author: "Brandon Sanderson",
-    he: { title: "האימפריה האחרונה", author: "ברנדון סנדרסון" },
     rating: 5,
     image: b15.url,
   },
@@ -70,7 +65,6 @@ export const books: Book[] = [
   {
     title: "Atlas: The Story of Pa Salt",
     author: "Harry Whittaker, Lucinda Riley",
-    he: { title: "אטלס - סיפורו של פא סולט", author: "הארי ויטאקר, לוסינדה ריילי" },
     rating: 4.75,
     image: b2.url,
   },
@@ -78,14 +72,12 @@ export const books: Book[] = [
   {
     title: "The Seven Sisters",
     author: "Lucinda Riley",
-    he: { title: "שבע האחיות", author: "לוסינדה ריילי" },
     rating: 4.5,
     image: b14.url,
   },
   {
     title: "The Gardener's Year",
     author: "Karel Čapek",
-    he: { title: "שנת הגנן", author: "קארל צ׳אפק" },
     rating: 4,
     image: b3.url,
   },
@@ -98,7 +90,6 @@ export const books: Book[] = [
   {
     title: "World Cup Wishes",
     author: "Eshkol Nevo",
-    he: { title: "משאלה אחת ימינה", author: "אשכול נבו" },
     rating: 4.75,
     image: b6.url,
   },

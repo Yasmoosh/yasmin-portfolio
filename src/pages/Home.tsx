@@ -61,11 +61,11 @@ function ProjectCard({ project, lang }: { project: Project; lang: Lang }) {
   const badge = project.page ? t.caseStudy : project.href ? null : t.comingSoon;
 
   // One markup for both views. The `list:` classes apply when <html data-view="list">.
-  // In list view the thumbnail sits on the right in both languages.
+  // In list view the thumbnail comes first: left of the text in English, right of it in Hebrew.
   const inner = (
     <div
       style={{ ["--tile" as string]: `var(--${project.tile})` }}
-      className="group relative flex h-full flex-col overflow-hidden rounded-2xl bg-(--tile) p-5 transition duration-300 hover:-translate-y-1 list:flex-row-reverse list:items-center list:gap-4 list:bg-transparent list:px-2 list:py-3 list:hover:translate-y-0 list:hover:bg-accent sm:list:gap-6 list:rtl:flex-row"
+      className="group relative flex h-full flex-col overflow-hidden rounded-2xl bg-(--tile) p-5 transition duration-300 hover:-translate-y-1 list:flex-row list:items-center list:gap-4 list:bg-transparent list:px-2 list:py-3 list:hover:translate-y-0 list:hover:bg-accent sm:list:gap-6"
     >
       <div className="relative mb-4 aspect-[4/3] w-full overflow-hidden rounded-xl bg-foreground/5 list:mb-0 list:w-20 list:shrink-0 list:rounded-lg list:bg-(--tile) list:p-1 sm:list:w-24">
         {project.image && (
